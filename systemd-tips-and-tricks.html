@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preload" href="./theme/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/feeds/atom.xml" type="application/atom+xml" rel="alternate" title="All articles Atom feed"/>
+    <link href="/feeds/rss.xml" type="application/rss+xml" rel="alternate" title="All articles RSS feed"/>
+    <meta name="author" content="tome.one">
+    <meta name="description" content="Systemd is great. Here are a few things you can do with it. Editing unit files I usually can't remember where unit files are located but that's not an issue. Systemd will let you edit them just by knowing the unit name. $ export SYSTEMD_EDITOR=vim $ sudo -E systemctl edit --full …">
+    <meta name="keywords" content="linux, systemd">
+<meta property="og:site_name" content="tome.one">
+<meta property="og:title" content="Systemd tips and tricks">
+<meta property="og:description" content="Systemd is great. Here are a few things you can do with it. Editing unit files I usually can't remember where unit files are located but that's not an issue. Systemd will let you edit them just by knowing the unit name. $ export SYSTEMD_EDITOR=vim $ sudo -E systemctl edit --full …">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="./systemd-tips-and-tricks.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2017-02-19 10:42:00+01:00">
+<meta property="article:modified_time" content="">
+<meta property="article:author" content="./author/tomeone.html">
+<meta property="article:section" content="dev">
+<meta property="article:tag" content="linux">
+<meta property="article:tag" content="systemd">
+<meta property="og:image" content="">
+    <title>tome.one &ndash; Systemd tips and tricks</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+            if (localStorage.getItem("sidebar") === "collapsed") {
+                document.documentElement.classList.add("sidebar-collapsed");
+            }
+        })();
+    </script>
+    <script src="./theme/js/instantpage.js" type="module"></script>
+    <link rel="stylesheet" href="./theme/css/style.css">
+    <link rel="stylesheet" href="./theme/pygments/github-dark.css">
+        <link rel="icon" href="https://tome.one/theme/img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="/" class="brand"><svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>tome<span class="brand-dot">.</span>one</a>
+            <button type="button" class="icon-btn menu-btn" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="sidebar-nav" onclick="toggleMenu(this)">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-body" id="sidebar-nav">
+            <form action="/search" method="get" autocomplete="off" class="search"
+                  onsubmit="return (this.elements['q'].value.length > 0)">
+                <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3 -4.3"/></svg>
+                <input id="searchbox" name="q" type="text" value=""
+                       placeholder="Search…" aria-label="Search in website">
+            </form>
+
+            <nav class="nav">
+                <a href="/" class="nav-link "><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>Home</a>
+                    <a class="nav-link "
+                       href="./pages/about.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>About</a>
+                    <a class="nav-link "
+                       href="./pages/talks.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/></svg>Talks</a>
+                    <a class="nav-link "
+                       href="./pages/publications.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Publications</a>
+                    <a class="nav-link "
+                       href="./pages/projects.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg>Projects</a>
+                    <a class="nav-link "
+                       href="./pages/conferences.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg>Conferences</a>
+                    <a class="nav-link "
+                       href="./pages/links.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg>Links</a>
+                <div class="nav-heading">Browse</div>
+                <a class="nav-link "
+                   href="./archives.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg>Posts</a>
+                <a class="nav-link "
+                   href="./categories.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>Categories</a>
+                <a class="nav-link "
+                   href="./tags.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg>Tags</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://github.com/amietn"
+                   aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://x.com/tmlxs" aria-label="X">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nilsamiet"
+                   aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0 -4 0"/></svg>
+                </a>
+                <a class="icon-btn" href="./feeds/atom.xml" aria-label="Atom feed">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M4 11a9 9 0 0 1 9 9"/></svg>
+                </a>
+                <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()"
+                        aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-moon"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-sun"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="content" tabindex="-1">
+        <div class="container">
+            <header class="page-header ">
+                <svg class="banner-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+        <div class="article-hero" style="--h: 226">
+        <svg class="article-hero-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+        <div class="article-hero-body">
+    <h1 class="article-title" id="systemd-tips-and-tricks">Systemd tips and tricks</h1>
+    <div class="meta">
+        <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2017-02-19T10:42:00+01:00">Sun 19 February 2017</time>
+        <span class="sep">&middot;</span>
+        <a href="/pages/about.html">Nils Amiet</a>
+        <span class="sep">&middot;</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>3 min read</span>
+    </div>
+        <div class="tags">
+                <a class="tag" href="./tag/linux.html">linux</a>
+                <a class="tag" href="./tag/systemd.html">systemd</a>
+        </div>
+        </div>
+    </div>
+            </header>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <details class="toc" id="toc" hidden>
+        <summary>On this page</summary>
+        <ul id="toc-list"></ul>
+    </details>
+    <aside class="toc-side" id="toc-side" hidden aria-label="Table of contents">
+        <div class="toc-side-title">On this page</div>
+        <ul id="toc-side-list"></ul>
+    </aside>
+
+
+    <div class="prose" id="article-content">
+        <p>Systemd is great. Here are a few things you can do with it.</p>
+<h4>Editing unit files</h4>
+<p>I usually can't remember where unit files are located but that's not an issue. Systemd will let you edit them just by knowing the unit name.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">SYSTEMD_EDITOR</span><span class="o">=</span>vim
+$<span class="w"> </span>sudo<span class="w"> </span>-E<span class="w"> </span>systemctl<span class="w"> </span>edit<span class="w"> </span>--full<span class="w"> </span>&lt;unit_name&gt;
+</code></pre></div>
+
+<h4>Using the journal like a boss</h4>
+<p>Check out what's going on in the journal live (<code>tail -f</code> style) for a specific unit:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>&lt;unit_name&gt;<span class="w"> </span>-fn200
+</code></pre></div>
+
+<p>An incident with nginx happened last night around 21:30? No problem, let's skip directly there:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>--since<span class="w"> </span><span class="s2">&quot;2017-02-18 21:30&quot;</span>
+</code></pre></div>
+
+<p>Other examples:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>--since<span class="w"> </span>yesterday
+$<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>--since<span class="w"> </span>today
+$<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>--since<span class="w"> </span><span class="s2">&quot;10 hours ago&quot;</span><span class="w"> </span>--until<span class="w"> </span><span class="s2">&quot;4 hours ago&quot;</span>
+$<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>--since<span class="w"> </span><span class="m">14</span>:00
+</code></pre></div>
+
+<p>I don't think it's possible to do <code>--since "yesterday 21:30"</code> yet. The full date has to be used. I might contribute a patch for that.</p>
+<p>See <code>man systemd.time</code> for more details.</p>
+<p>An incident happened and it involves a few units, let's say nginx, mysql and php-fpm? Let's see what happened:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>-u<span class="w"> </span>mysql<span class="w"> </span>-u<span class="w"> </span>php-fpm<span class="w"> </span>--since<span class="w"> </span>today
+</code></pre></div>
+
+<p>Quickly store messages in the journal under a SYSLOG_IDENTIFIER:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;blah blah blah&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>systemd-cat<span class="w"> </span>-t<span class="w"> </span>my_identifier
+$<span class="w"> </span>journalctl<span class="w"> </span>-t<span class="w"> </span>my_identifier
+</code></pre></div>
+
+<p>Make the journal persistent, assuming you kept the default <code>Storage=auto</code> in <code>/etc/systemd/journald.conf</code>:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>mkdir<span class="w"> </span>/var/log/journal
+</code></pre></div>
+
+<p>Alternatively, <code>Storage=persistent</code> can also be set.</p>
+<p>Be careful with persistent journal. The journal will now survive reboots but by default its maximum size is set to 10% of the file system it resides in. Additionally the size is capped to 4 GB, even if you use <code>SystemMaxUse=100%</code> so if your unit produces lots of messages you won't be able to keep log history for a long time anyway.</p>
+<p>Skip directly to the relevant <code>journald.conf</code> manpage section with the following command for more details:</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nv">LESS</span><span class="o">=</span><span class="s1">&#39;+/SystemMaxUse&#39;</span><span class="w"> </span>man<span class="w"> </span>journald.conf
+</code></pre></div>
+
+<h4>Listing enabled unit files</h4>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>systemctl<span class="w"> </span>list-unit-files<span class="w"> </span>--state<span class="o">=</span>enabled
+</code></pre></div>
+
+<h4>Managing logs across all your machines</h4>
+<p>While logs can be forwarded to a master machine using <code>systemd-journal-remote</code> (see manpage for details) you would still be capped to 4GB of logs. It's preferable to send journal messages to a <a href="https://www.graylog.org/">Graylog</a> instance. Use <a href="https://github.com/systemd/journal2gelf">journal2gelf</a> to export systemd messages in the Graylog Extended Log Format (GELF).</p>
+<p>Graylog has virtual appliances for download, including a <a href="http://docs.graylog.org/en/2.2/pages/installation/docker.html">docker-compose version</a> which sadly does not allow for proper scaling, i.e. automatically manage volumes for persistence when scaling with Elasticsearch and MongoDB which are used by Graylog.</p>
+<p>There are however <a href="https://github.com/kubernetes/helm">Kubernetes Helm</a> charts for Elasticsearch and MongoDB worth looking into. With <a href="https://kubernetes.io/">Kubernetes</a> 100% managed manual scaling or auto-scaling could be performed.</p>
+    </div>
+
+    <aside class="author-card" aria-label="About the author">
+        <svg class="author-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>
+        <div>
+            <p class="author-name">Written by Nils Amiet</p>
+            <p class="author-text">Security researcher. I write about the tools and problems I run into along the way.
+                <a href="/pages/about.html">About me</a> &middot; <a href="./feeds/atom.xml">Follow via Atom</a> &middot; <a href="./feeds/rss.xml">RSS</a></p>
+        </div>
+    </aside>
+
+        <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">Related articles</h2>
+            <ul>
+                    <li><a href="./wireguard.html">WireGuard</a> <time datetime="2017-06-30T21:20:00+02:00">Fri 30 June 2017</time></li>
+                    <li><a href="./playing-10bit-hevc-videos-on-linux-with-nvidia-and-mpv.html">Playing 10bit HEVC videos on Linux with NVIDIA and mpv</a> <time datetime="2017-05-26T13:40:00+02:00">Fri 26 May 2017</time></li>
+                    <li><a href="./setting-up-gpg-agent.html">Setting up gpg-agent</a> <time datetime="2017-04-30T21:00:00+02:00">Sun 30 April 2017</time></li>
+            </ul>
+        </section>
+    <nav class="post-nav" aria-label="Other articles">
+            <a class="post-nav-item" href="./setting-up-gpg-agent.html">
+                <span class="post-nav-label">&larr; Newer</span>
+                <span class="post-nav-title">Setting up gpg-agent</span>
+            </a>
+            <a class="post-nav-item right" href="./bash-magic.html">
+                <span class="post-nav-label">Older &rarr;</span>
+                <span class="post-nav-title">Bash Magic</span>
+            </a>
+    </nav>
+            <footer class="site-footer">
+                <a href="./feeds/rss.xml">RSS</a>
+                <a href="./feeds/atom.xml">Atom</a>
+                <a href="./pages/about.html">About</a>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleTheme() {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    function toggleMenu(btn) {
+        var open;
+        if (window.matchMedia("(max-width: 899.98px)").matches) {
+            open = document.getElementById("sidebar").classList.toggle("open");
+        } else {
+            var collapsed = document.documentElement.classList.toggle("sidebar-collapsed");
+            localStorage.setItem("sidebar", collapsed ? "collapsed" : "open");
+            open = !collapsed;
+        }
+        btn.setAttribute("aria-expanded", open);
+    }
+</script>
+    <script>
+        (function () {
+            var root = document.getElementById("article-content");
+            var heads = root.querySelectorAll("h1, h2, h3, h4");
+            heads.forEach(function (h, i) {
+                if (!h.id) h.id = "section-" + i;
+            });
+            // Indent relative to the shallowest heading level used in the post
+            var minLevel = 6;
+            heads.forEach(function (h) { minLevel = Math.min(minLevel, +h.tagName[1]); });
+            // Table of contents (inline for small screens, sticky side list for wide ones)
+            if (heads.length >= 3) {
+                var inline = document.getElementById("toc-list");
+                var side = document.getElementById("toc-side-list");
+                heads.forEach(function (h, i) {
+                    if (!h.id) h.id = "section-" + i;
+                    [inline, side].forEach(function (list) {
+                        var li = document.createElement("li");
+                        li.className = "lvl-" + (+h.tagName[1] - minLevel);
+                        var a = document.createElement("a");
+                        a.href = "#" + h.id;
+                        a.textContent = h.textContent;
+                        li.appendChild(a);
+                        list.appendChild(li);
+                    });
+                });
+                document.getElementById("toc").hidden = false;
+                document.getElementById("toc-side").hidden = false;
+
+                var links = side.querySelectorAll("a");
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (!e.isIntersecting) return;
+                        links.forEach(function (l) {
+                            l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id);
+                        });
+                    });
+                }, {rootMargin: "0px 0px -70% 0px"});
+                heads.forEach(function (h) { observer.observe(h); });
+            }
+
+            // Anchor links on headings
+            heads.forEach(function (h) {
+                var a = document.createElement("a");
+                a.className = "heading-anchor";
+                a.href = "#" + h.id;
+                a.setAttribute("aria-label", "Link to this section");
+                a.textContent = "#";
+                h.appendChild(a);
+            });
+
+            // Copy buttons on code blocks
+            root.querySelectorAll("div.highlight").forEach(function (block) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "copy-btn";
+                btn.textContent = "Copy";
+                btn.addEventListener("click", function () {
+                    var code = block.querySelector("pre").innerText;
+                    navigator.clipboard.writeText(code).then(function () {
+                        btn.textContent = "Copied";
+                        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+                    });
+                });
+                block.appendChild(btn);
+            });
+
+            // Reading progress bar
+            var bar = document.getElementById("progress");
+            function update() {
+                var rect = root.getBoundingClientRect();
+                var total = rect.height - window.innerHeight * 0.5;
+                var done = Math.min(Math.max(-rect.top / Math.max(total, 1), 0), 1);
+                bar.style.transform = "scaleX(" + done + ")";
+            }
+            window.addEventListener("scroll", update, {passive: true});
+            window.addEventListener("resize", update);
+            update();
+        })();
+    </script>
+</body>
+</html>

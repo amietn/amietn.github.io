@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preload" href="./theme/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/feeds/atom.xml" type="application/atom+xml" rel="alternate" title="All articles Atom feed"/>
+    <link href="/feeds/rss.xml" type="application/rss+xml" rel="alternate" title="All articles RSS feed"/>
+    <meta name="author" content="tome.one">
+    <meta name="description" content="The problem If you run an AI coding agent in a sandbox, there's one thing that's easy to overlook: the agent's own login token. When you type /login in your coding agent from inside the sandbox, the OAuth token ends up stored in the sandbox. That means that if the …">
+    <meta name="keywords" content="ai, security, sandboxing">
+<meta property="og:site_name" content="tome.one">
+<meta property="og:title" content="Sandboxing GitHub Copilot CLI with nono, including the OAuth login">
+<meta property="og:description" content="The problem If you run an AI coding agent in a sandbox, there's one thing that's easy to overlook: the agent's own login token. When you type /login in your coding agent from inside the sandbox, the OAuth token ends up stored in the sandbox. That means that if the …">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="./sandboxing-github-copilot-cli-with-nono-including-the-oauth-login.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04 15:00:00+01:00">
+<meta property="article:modified_time" content="">
+<meta property="article:author" content="./author/tomeone.html">
+<meta property="article:section" content="security">
+<meta property="article:tag" content="ai">
+<meta property="article:tag" content="security">
+<meta property="article:tag" content="sandboxing">
+<meta property="og:image" content="">
+    <title>tome.one &ndash; Sandboxing GitHub Copilot CLI with nono, including the OAuth login</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+            if (localStorage.getItem("sidebar") === "collapsed") {
+                document.documentElement.classList.add("sidebar-collapsed");
+            }
+        })();
+    </script>
+    <script src="./theme/js/instantpage.js" type="module"></script>
+    <link rel="stylesheet" href="./theme/css/style.css">
+    <link rel="stylesheet" href="./theme/css/nono-oauth-diagram.css">
+    <link rel="stylesheet" href="./theme/pygments/github-dark.css">
+        <link rel="icon" href="https://tome.one/theme/img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="/" class="brand"><svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>tome<span class="brand-dot">.</span>one</a>
+            <button type="button" class="icon-btn menu-btn" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="sidebar-nav" onclick="toggleMenu(this)">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-body" id="sidebar-nav">
+            <form action="/search" method="get" autocomplete="off" class="search"
+                  onsubmit="return (this.elements['q'].value.length > 0)">
+                <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3 -4.3"/></svg>
+                <input id="searchbox" name="q" type="text" value=""
+                       placeholder="Search…" aria-label="Search in website">
+            </form>
+
+            <nav class="nav">
+                <a href="/" class="nav-link "><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>Home</a>
+                    <a class="nav-link "
+                       href="./pages/about.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>About</a>
+                    <a class="nav-link "
+                       href="./pages/talks.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/></svg>Talks</a>
+                    <a class="nav-link "
+                       href="./pages/publications.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Publications</a>
+                    <a class="nav-link "
+                       href="./pages/projects.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg>Projects</a>
+                    <a class="nav-link "
+                       href="./pages/conferences.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg>Conferences</a>
+                    <a class="nav-link "
+                       href="./pages/links.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg>Links</a>
+                <div class="nav-heading">Browse</div>
+                <a class="nav-link "
+                   href="./archives.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg>Posts</a>
+                <a class="nav-link "
+                   href="./categories.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>Categories</a>
+                <a class="nav-link "
+                   href="./tags.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg>Tags</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://github.com/amietn"
+                   aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://x.com/tmlxs" aria-label="X">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nilsamiet"
+                   aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0 -4 0"/></svg>
+                </a>
+                <a class="icon-btn" href="./feeds/atom.xml" aria-label="Atom feed">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M4 11a9 9 0 0 1 9 9"/></svg>
+                </a>
+                <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()"
+                        aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-moon"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-sun"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="content" tabindex="-1">
+        <div class="container">
+            <header class="page-header ">
+                <svg class="banner-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+        <div class="article-hero" style="--h: 272">
+        <svg class="article-hero-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+        <div class="article-hero-body">
+    <h1 class="article-title" id="sandboxing-github-copilot-cli-with-nono-including-the-oauth-login">Sandboxing GitHub Copilot CLI with nono, including the OAuth login</h1>
+    <div class="meta">
+        <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2026-12-04T15:00:00+01:00">Fri 04 December 2026</time>
+        <span class="sep">&middot;</span>
+        <a href="/pages/about.html">Nils Amiet</a>
+        <span class="sep">&middot;</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>6 min read</span>
+    </div>
+        <div class="tags">
+                <a class="tag" href="./tag/ai.html">ai</a>
+                <a class="tag" href="./tag/security.html">security</a>
+                <a class="tag" href="./tag/sandboxing.html">sandboxing</a>
+        </div>
+        </div>
+    </div>
+            </header>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <details class="toc" id="toc" hidden>
+        <summary>On this page</summary>
+        <ul id="toc-list"></ul>
+    </details>
+    <aside class="toc-side" id="toc-side" hidden aria-label="Table of contents">
+        <div class="toc-side-title">On this page</div>
+        <ul id="toc-side-list"></ul>
+    </aside>
+
+
+    <div class="prose" id="article-content">
+        <h1>The problem</h1>
+<p>If you run an AI coding agent in a sandbox, there's one thing that's easy to overlook: the agent's own login token.
+When you type <code>/login</code> in your coding agent from inside the sandbox, the OAuth token ends up stored in the sandbox. That means that if
+the agent gets manipulated by a prompt injection, it can read that token and exfiltrate it to an attacker-controlled website.</p>
+<p><a href="https://nono.sh">nono</a> has a nice solution to this problem called <a href="https://nono.sh/docs/cli/features/sandboxed-oauth-logins">sandboxed OAuth logins</a>.
+In this post, I'll show how to set it up for GitHub Copilot CLI and a Business plan (not with an invididual subscription).</p>
+<h1>It's credential injection but in reverse</h1>
+<p>Regular credential injection works in one direction. You already have a secret, say an API key. You put a
+placeholder in the sandbox and the proxy swaps it for the real secret on outgoing requests. The secret is scoped to
+the hosts it's meant for: if a prompt-injected agent sends the placeholder to attacker.com, the proxy blocks it.</p>
+<div class="flow-diagram">
+<svg class="fd-desktop" viewBox="0 0 860 480" role="img" aria-labelledby="fa-title">
+<title id="fa-title">Regular credential injection: the proxy swaps the placeholder for the real token on a request to the approved host, and blocks the request when the agent is manipulated into sending it to attacker.com</title>
+<defs>
+<marker id="fa-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-a" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fa-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-g" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fa-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-r" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="fd-zone" x="10" y="50" width="195" height="355"/>
+<text class="fd-zone-label fd-blue" x="107" y="34">SANDBOX</text>
+<text class="fd-zone-label fd-green" x="535" y="34">OUTSIDE THE SANDBOX</text>
+<text class="fd-step" x="420" y="78">1. Request to the approved host</text>
+<rect class="fd-box fd-agent" x="25" y="100" width="165" height="100"/>
+<rect class="fd-box fd-trusted" x="330" y="100" width="180" height="100"/>
+<rect class="fd-flash" x="330" y="100" width="180" height="100" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.13;0.16;0.21;1" values="0;0;0.3;0;0"/></rect>
+<rect class="fd-box" x="655" y="100" width="180" height="100"/>
+<text class="fd-title" x="108" y="142">Agent</text>
+<text class="fd-sub" x="108" y="170">has a placeholder</text>
+<text class="fd-title" x="420" y="136">Proxy</text>
+<text class="fd-sub" x="420" y="160">token is only valid</text>
+<text class="fd-sub" x="420" y="182">for api.github.com</text>
+<text class="fd-title" x="745" y="142">api.github.com</text>
+<text class="fd-sub" x="745" y="170">approved host</text>
+<line class="fd-line a" x1="190" y1="150" x2="328" y2="150" marker-end="url(#fa-aa)"/>
+<text class="fd-label fd-amber" x="260" y="126">placeholder</text>
+<line class="fd-line g" x1="510" y1="150" x2="653" y2="150" marker-end="url(#fa-ag)"/>
+<text class="fd-label fd-green" x="582" y="126">real token</text>
+<text class="fd-step" x="420" y="262">2. Prompt-injected request</text>
+<rect class="fd-box fd-agent" x="25" y="285" width="165" height="100"/>
+<rect class="fd-box fd-trusted" x="330" y="285" width="180" height="100"/>
+<rect class="fd-flash r" x="330" y="285" width="180" height="100" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.56;0.59;0.65;1" values="0;0;0.3;0;0"/></rect>
+<rect class="fd-box fd-bad" x="655" y="285" width="180" height="100"/>
+<text class="fd-title" x="108" y="327">Agent</text>
+<text class="fd-sub" x="108" y="355">prompt injected</text>
+<text class="fd-title" x="420" y="321">Proxy</text>
+<text class="fd-sub" x="420" y="345">attacker.com is not</text>
+<text class="fd-sub" x="420" y="367">approved for it</text>
+<text class="fd-title" x="745" y="327">attacker.com</text>
+<text class="fd-sub" x="745" y="355">never gets anything</text>
+<line class="fd-line a" x1="190" y1="335" x2="328" y2="335" marker-end="url(#fa-aa)"/>
+<text class="fd-label fd-amber" x="260" y="311">placeholder</text>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.56;0.58;0.92;0.96;1" values="0;0;1;1;0;0"/><line class="fd-line r" x1="510" y1="335" x2="653" y2="335" marker-end="url(#fa-ar)"/><rect class="fd-bg" x="552" y="316" width="60" height="38"/><text class="fd-x" x="582" y="347">&#10005;</text><text class="fd-label fd-red" x="582" y="311">blocked</text></g>
+<text class="fd-note" x="430" y="437">The real token never enters the sandbox, and it's only ever sent to hosts approved for it.</text>
+<text class="fd-note" x="430" y="460">A placeholder sent anywhere else is useless to an attacker.</text>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.04;0.045;0.11;0.115;1" values="235 150;235 150;235 150;305 150;305 150;305 150"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.04;0.045;0.11;0.115;1" values="0;0;1;1;0;0"/><rect x="-50" y="-13" width="100" height="26"/><text y="4">gho_deadbeef</text></g>
+<g class="fd-chip g" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.16;0.165;0.25;0.255;1" values="545 150;545 150;545 150;615 150;615 150;615 150"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.16;0.165;0.25;0.255;1" values="0;0;1;1;0;0"/><rect x="-50" y="-13" width="100" height="26"/><text y="4">gho_9f3a1c…</text></g>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.46;0.465;0.53;0.535;1" values="235 335;235 335;235 335;305 335;305 335;305 335"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.46;0.465;0.53;0.535;1" values="0;0;1;1;0;0"/><rect x="-50" y="-13" width="100" height="26"/><text y="4">gho_deadbeef</text></g>
+</svg>
+<svg class="fd-mobile" viewBox="0 0 400 640" aria-hidden="true">
+<defs>
+<marker id="fb-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-a" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fb-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-g" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fb-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-r" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="fd-zone" x="2" y="38" width="128" height="380"/>
+<text class="fd-zone-label fd-blue" x="65" y="28">SANDBOX</text>
+<text class="fd-zone-label fd-green" x="265" y="28">OUTSIDE THE SANDBOX</text>
+<line class="fd-life" x1="65" y1="94" x2="65" y2="400"/>
+<line class="fd-life" x1="200" y1="94" x2="200" y2="400"/>
+<line class="fd-life" x1="335" y1="94" x2="335" y2="505"/>
+<rect class="fd-box fd-agent" x="8" y="50" width="114" height="44"/>
+<rect class="fd-box fd-trusted" x="143" y="50" width="114" height="44"/>
+<rect class="fd-box" x="278" y="50" width="114" height="44"/>
+<text class="fd-title" x="65" y="78">Agent</text>
+<text class="fd-title" x="200" y="78">Proxy</text>
+<text class="fd-title" x="335" y="70">api.github.</text>
+<text class="fd-title" x="335" y="86">com</text>
+<rect class="fd-bg" x="135" y="112" width="200" height="24"/>
+<text class="fd-step" x="235" y="130">1. Approved host</text>
+<line class="fd-line a" x1="67" y1="175" x2="198" y2="175" marker-end="url(#fb-aa)"/>
+<text class="fd-label fd-amber" x="132" y="165">placeholder</text>
+<rect class="fd-box fd-trusted" x="125" y="192" width="150" height="46"/>
+<rect class="fd-flash" x="125" y="192" width="150" height="46" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.13;0.16;0.21;1" values="0;0;0.3;0;0"/></rect>
+<text class="fd-sub" x="200" y="211">swaps placeholder</text>
+<text class="fd-sub" x="200" y="228">for the real token</text>
+<line class="fd-line g" x1="202" y1="272" x2="333" y2="272" marker-end="url(#fb-ag)"/>
+<text class="fd-label fd-green" x="268" y="262">real token</text>
+<rect class="fd-bg" x="135" y="312" width="200" height="24"/>
+<text class="fd-step" x="235" y="330">2. Prompt-injected</text>
+<line class="fd-line a" x1="67" y1="365" x2="198" y2="365" marker-end="url(#fb-aa)"/>
+<text class="fd-label fd-amber" x="132" y="355">placeholder</text>
+<rect class="fd-box fd-trusted" x="125" y="380" width="150" height="62"/>
+<rect class="fd-flash r" x="125" y="380" width="150" height="62" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.56;0.59;0.65;1" values="0;0;0.3;0;0"/></rect>
+<text class="fd-sub" x="200" y="400">attacker.com is not</text>
+<text class="fd-sub" x="200" y="416">approved for this</text>
+<text class="fd-sub" x="200" y="432">credential</text>
+<g opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.56;0.58;0.92;0.96;1" values="0;0;1;1;0;0"/><line class="fd-line r" x1="202" y1="485" x2="333" y2="485" marker-end="url(#fb-ar)"/><rect class="fd-bg" x="248" y="472" width="40" height="26"/><text class="fd-x" x="268" y="494">&#10005;</text><text class="fd-label fd-red" x="268" y="466">blocked</text></g>
+<rect class="fd-box fd-bad" x="278" y="505" width="114" height="44"/>
+<text class="fd-title" x="335" y="533">attacker.com</text>
+<text class="fd-note" x="200" y="585">The real token is only sent to hosts</text>
+<text class="fd-note" x="200" y="605">approved for it. A placeholder sent</text>
+<text class="fd-note" x="200" y="625">anywhere else is useless.</text>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.04;0.045;0.11;0.115;1" values="100 175;100 175;100 175;165 175;165 175;165 175"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.04;0.045;0.11;0.115;1" values="0;0;1;1;0;0"/><rect x="-46" y="-11" width="92" height="22"/><text y="4">gho_deadbeef</text></g>
+<g class="fd-chip g" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.16;0.165;0.25;0.255;1" values="235 272;235 272;235 272;300 272;300 272;300 272"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.16;0.165;0.25;0.255;1" values="0;0;1;1;0;0"/><rect x="-46" y="-11" width="92" height="22"/><text y="4">gho_9f3a1c…</text></g>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.46;0.465;0.53;0.535;1" values="100 365;100 365;100 365;165 365;165 365;165 365"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.46;0.465;0.53;0.535;1" values="0;0;1;1;0;0"/><rect x="-46" y="-11" width="92" height="22"/><text y="4">gho_deadbeef</text></g>
+</svg>
+</div>
+
+<p>This doesn't help for
+<code>/login</code>, because the secret doesn't exist yet. The OAuth provider creates it during the login and sends it back in a
+response, straight into the sandbox.</p>
+<p>nono also handles that direction. Its proxy watches the responses of the login endpoints and captures the real
+tokens as they come back. The agent only receives placeholders. From then on it's regular credential injection:
+the proxy swaps the placeholder for the real token, but only on requests to approved hosts.</p>
+<div class="flow-diagram">
+<svg class="fd-desktop" viewBox="0 0 860 610" role="img" aria-labelledby="fd-title">
+<title id="fd-title">Sandboxed OAuth login: the proxy captures the real tokens during login, the agent only gets placeholders, and the proxy swaps them back on later API calls</title>
+<defs>
+<clipPath id="fd-type"><rect x="44" y="176" width="0" height="32"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.006;0.012;0.018;0.024;0.030;0.036;0.042;0.05;1" values="0;12;22;31;41;50;60;70;80;80"/></rect></clipPath>
+<marker id="fd-ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-k" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fd-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-g" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fd-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-a" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="fd-zone" x="10" y="50" width="195" height="480"/>
+<text class="fd-zone-label fd-blue" x="107" y="34">SANDBOX</text>
+<text class="fd-zone-label fd-green" x="535" y="34">OUTSIDE THE SANDBOX</text>
+<text class="fd-step" x="420" y="78">1. Login (once)</text>
+<rect class="fd-box fd-agent" x="25" y="100" width="165" height="120"/>
+<rect class="fd-box fd-trusted" x="330" y="100" width="180" height="120"/>
+<rect class="fd-box" x="655" y="100" width="180" height="120"/>
+<rect class="fd-box fd-trusted fd-store" x="300" y="262" width="240" height="64"/>
+<rect class="fd-flash" x="300" y="262" width="240" height="64" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.28;0.31;0.36;1" values="0;0;0.3;0;0"/></rect>
+<text class="fd-title" x="108" y="150">Agent</text>
+<text class="fd-sub" x="108" y="164">you type:</text>
+<rect class="fd-term" x="36" y="176" width="144" height="32"/>
+<text class="fd-type" x="46" y="198" clip-path="url(#fd-type)">&gt; /login</text>
+<text class="fd-title" x="420" y="140">Proxy</text>
+<text class="fd-sub" x="420" y="166">intercepts the</text>
+<text class="fd-sub" x="420" y="188">token response</text>
+<text class="fd-title" x="745" y="140">OAuth provider</text>
+<text class="fd-sub" x="745" y="166">issues real access</text>
+<text class="fd-sub" x="745" y="188">and refresh tokens</text>
+<text class="fd-title" x="420" y="292">OAuth capture store</text>
+<text class="fd-sub" x="420" y="314">real tokens kept here</text>
+<line class="fd-line k" x1="190" y1="140" x2="328" y2="140" marker-end="url(#fd-ak)"/>
+<line class="fd-line k" x1="510" y1="140" x2="653" y2="140" marker-end="url(#fd-ak)"/>
+<line class="fd-line g" x1="653" y1="190" x2="512" y2="190" marker-end="url(#fd-ag)"/>
+<text class="fd-label fd-green" x="582" y="216">real tokens</text>
+<line class="fd-line a" x1="328" y1="190" x2="192" y2="190" marker-end="url(#fd-aa)"/>
+<text class="fd-label fd-amber" x="260" y="216">placeholders</text>
+<line class="fd-line g" x1="420" y1="220" x2="420" y2="260" marker-end="url(#fd-ag)"/>
+<text class="fd-step" x="420" y="372">2. Later API calls</text>
+<rect class="fd-box fd-agent" x="25" y="400" width="165" height="120"/>
+<rect class="fd-box fd-trusted" x="330" y="400" width="180" height="120"/>
+<rect class="fd-flash" x="330" y="400" width="180" height="120" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.6;0.63;0.68;1" values="0;0;0.3;0;0"/></rect>
+<rect class="fd-box" x="655" y="400" width="180" height="120"/>
+<text class="fd-title" x="108" y="450">Agent</text>
+<text class="fd-sub" x="108" y="482">only knows</text>
+<text class="fd-sub" x="108" y="504">placeholder tokens</text>
+<text class="fd-title" x="420" y="450">Proxy</text>
+<text class="fd-sub" x="420" y="482">swaps placeholder for</text>
+<text class="fd-sub" x="420" y="504">the real token</text>
+<text class="fd-title" x="745" y="450">API host</text>
+<text class="fd-sub" x="745" y="482">gets the real token</text>
+<line class="fd-line a" x1="190" y1="460" x2="328" y2="460" marker-end="url(#fd-aa)"/>
+<text class="fd-label fd-amber" x="260" y="436">placeholder</text>
+<line class="fd-line g" x1="510" y1="460" x2="653" y2="460" marker-end="url(#fd-ag)"/>
+<text class="fd-label fd-green" x="582" y="436">real token</text>
+<text class="fd-note" x="430" y="565">The agent can log in normally, but real tokens never enter the sandbox.</text>
+<text class="fd-note" x="430" y="590">A placeholder is useless if it is sent anywhere other than through the proxy.</text>
+<g class="fd-chip" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.06;0.065;0.095;0.10;1" values="230 140;230 140;230 140;300 140;300 140;300 140"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.06;0.065;0.095;0.10;1" values="0;0;1;1;0;0"/><rect x="-40" y="-13" width="80" height="26"/><text y="4">/login</text></g>
+<g class="fd-chip" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.10;0.11;0.17;0.18;1" values="545 140;545 140;545 140;615 140;615 140;615 140"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.10;0.11;0.17;0.18;1" values="0;0;1;1;0;0"/><rect x="-40" y="-13" width="80" height="26"/><text y="4">/login</text></g>
+<g class="fd-chip g" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.20;0.21;0.27;0.28;1" values="615 190;615 190;615 190;545 190;545 190;545 190"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.20;0.21;0.27;0.28;1" values="0;0;1;1;0;0"/><rect x="-50" y="-13" width="100" height="26"/><text y="4">gho_9f3a1c…</text></g>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.38;0.39;0.46;0.47;1" values="310 190;310 190;310 190;235 190;235 190;235 190"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.38;0.39;0.46;0.47;1" values="0;0;1;1;0;0"/><rect x="-50" y="-13" width="100" height="26"/><text y="4">gho_deadbeef</text></g>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.52;0.53;0.59;0.60;1" values="235 460;235 460;235 460;305 460;305 460;305 460"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.52;0.53;0.59;0.60;1" values="0;0;1;1;0;0"/><rect x="-50" y="-13" width="100" height="26"/><text y="4">gho_deadbeef</text></g>
+<g class="fd-chip g" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.64;0.65;0.72;0.73;1" values="545 460;545 460;545 460;615 460;615 460;615 460"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.64;0.65;0.72;0.73;1" values="0;0;1;1;0;0"/><rect x="-50" y="-13" width="100" height="26"/><text y="4">gho_9f3a1c…</text></g>
+</svg>
+<svg class="fd-mobile" viewBox="0 0 400 730" aria-hidden="true">
+<defs>
+<clipPath id="fm-type"><rect x="16" y="142" width="0" height="26"><animate attributeName="width" dur="16s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.006;0.012;0.018;0.024;0.030;0.036;0.042;0.05;1" values="0;10;18;26;34;42;50;58;70;70"/></rect></clipPath>
+<marker id="fm-ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-k" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fm-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-g" d="M0 0L10 5L0 10z"/></marker>
+<marker id="fm-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="fd-head-a" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="fd-zone" x="2" y="38" width="128" height="580"/>
+<text class="fd-zone-label fd-blue" x="65" y="28">SANDBOX</text>
+<text class="fd-zone-label fd-green" x="265" y="28">OUTSIDE THE SANDBOX</text>
+<line class="fd-life" x1="65" y1="94" x2="65" y2="598"/>
+<line class="fd-life" x1="200" y1="94" x2="200" y2="598"/>
+<line class="fd-life" x1="335" y1="94" x2="335" y2="566"/>
+<rect class="fd-box fd-agent" x="8" y="50" width="114" height="44"/>
+<rect class="fd-box fd-trusted" x="143" y="50" width="114" height="44"/>
+<rect class="fd-box" x="278" y="50" width="114" height="44"/>
+<text class="fd-title" x="65" y="78">Agent</text>
+<text class="fd-title" x="200" y="78">Proxy</text>
+<text class="fd-title" x="335" y="78">OAuth provider</text>
+<rect class="fd-bg" x="115" y="112" width="170" height="24"/>
+<text class="fd-step" x="200" y="130">1. Login (once)</text>
+<rect class="fd-term" x="10" y="142" width="100" height="26"/>
+<text class="fd-type" x="18" y="160" clip-path="url(#fm-type)">&gt; /login</text>
+<line class="fd-line k" x1="67" y1="175" x2="198" y2="175" marker-end="url(#fm-ak)"/>
+<line class="fd-line k" x1="202" y1="175" x2="333" y2="175" marker-end="url(#fm-ak)"/>
+<line class="fd-line g" x1="333" y1="235" x2="202" y2="235" marker-end="url(#fm-ag)"/>
+<text class="fd-label fd-green" x="268" y="225">real tokens</text>
+<rect class="fd-box fd-trusted fd-store" x="125" y="258" width="150" height="48"/>
+<rect class="fd-flash" x="125" y="258" width="150" height="48" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.28;0.31;0.36;1" values="0;0;0.3;0;0"/></rect>
+<text class="fd-note" x="200" y="278">Capture store</text>
+<text class="fd-sub" x="200" y="297">real tokens kept here</text>
+<line class="fd-line a" x1="198" y1="350" x2="67" y2="350" marker-end="url(#fm-aa)"/>
+<text class="fd-label fd-amber" x="132" y="340">placeholders</text>
+<rect class="fd-bg" x="115" y="392" width="170" height="24"/>
+<text class="fd-step" x="200" y="410">2. Later API calls</text>
+<line class="fd-line a" x1="67" y1="450" x2="198" y2="450" marker-end="url(#fm-aa)"/>
+<text class="fd-label fd-amber" x="132" y="440">placeholder</text>
+<rect class="fd-box fd-trusted" x="125" y="468" width="150" height="46"/>
+<rect class="fd-flash" x="125" y="468" width="150" height="46" opacity="0"><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.6;0.63;0.68;1" values="0;0;0.3;0;0"/></rect>
+<text class="fd-sub" x="200" y="487">swaps placeholder</text>
+<text class="fd-sub" x="200" y="504">for the real token</text>
+<line class="fd-line g" x1="202" y1="550" x2="333" y2="550" marker-end="url(#fm-ag)"/>
+<text class="fd-label fd-green" x="268" y="540">real token</text>
+<rect class="fd-box" x="278" y="566" width="114" height="44"/>
+<text class="fd-title" x="335" y="594">API host</text>
+<text class="fd-note" x="200" y="650">The agent can log in normally, but real</text>
+<text class="fd-note" x="200" y="670">tokens never enter the sandbox.</text>
+<text class="fd-note" x="200" y="690">A placeholder is useless if it is sent</text>
+<text class="fd-note" x="200" y="710">anywhere other than through the proxy.</text>
+<g class="fd-chip" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.06;0.065;0.095;0.10;1" values="100 175;100 175;100 175;165 175;165 175;165 175"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.06;0.065;0.095;0.10;1" values="0;0;1;1;0;0"/><rect x="-32" y="-11" width="64" height="22"/><text y="4">/login</text></g>
+<g class="fd-chip" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.10;0.11;0.17;0.18;1" values="235 175;235 175;235 175;300 175;300 175;300 175"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.10;0.11;0.17;0.18;1" values="0;0;1;1;0;0"/><rect x="-32" y="-11" width="64" height="22"/><text y="4">/login</text></g>
+<g class="fd-chip g" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.20;0.21;0.27;0.28;1" values="300 235;300 235;300 235;235 235;235 235;235 235"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.20;0.21;0.27;0.28;1" values="0;0;1;1;0;0"/><rect x="-46" y="-11" width="92" height="22"/><text y="4">gho_9f3a1c…</text></g>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.38;0.39;0.46;0.47;1" values="165 350;165 350;165 350;100 350;100 350;100 350"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.38;0.39;0.46;0.47;1" values="0;0;1;1;0;0"/><rect x="-46" y="-11" width="92" height="22"/><text y="4">gho_deadbeef</text></g>
+<g class="fd-chip a" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.52;0.53;0.59;0.60;1" values="100 450;100 450;100 450;165 450;165 450;165 450"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.52;0.53;0.59;0.60;1" values="0;0;1;1;0;0"/><rect x="-46" y="-11" width="92" height="22"/><text y="4">gho_deadbeef</text></g>
+<g class="fd-chip g" opacity="0"><animateTransform attributeName="transform" type="translate" dur="16s" repeatCount="indefinite" keyTimes="0;0.64;0.65;0.72;0.73;1" values="235 550;235 550;235 550;300 550;300 550;300 550"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" keyTimes="0;0.64;0.65;0.72;0.73;1" values="0;0;1;1;0;0"/><rect x="-46" y="-11" width="92" height="22"/><text y="4">gho_9f3a1c…</text></g>
+</svg>
+</div>
+
+<h1>Why it's so convenient</h1>
+<p>This is super useful to get started with a sandboxed agent. Without it, you have a few subpar options:</p>
+<ul>
+<li>Log in inside the sandbox and leave the token there, where a manipulated agent can read it.</li>
+<li>Log in outside the sandbox and copy the token into the sandbox, which exposes it just the same.</li>
+<li>Log in outside the sandbox and set up regular credential injection manually with the token you got. This is safe,
+  but it's a hassle, and you have to redo it when the token changes.</li>
+</ul>
+<p>With nono, you start the agent in the sandbox, type <code>/login</code> like you normally would, and that's it.</p>
+<p>Very few sandboxing tools support this. In my <a href="https://kudelskisecurity.com/research/sandboxing-coding-agents">comparison</a>,
+only nono and Docker Sandboxes did, and I only tested it with nono.</p>
+<h1>The profile</h1>
+<p>This setup is for GitHub Copilot CLI with an enterprise account on a dedicated GitHub Enterprise Cloud
+instance at <code>example.ghe.com</code> (replace it with your own domain).</p>
+<p>Note that Copilot CLI must be installed on the host first. That's just how nono works: it uses OS-level sandboxing
+(Landlock on Linux, Seatbelt on macOS) to restrict a process running on your machine. Tools that run the agent
+in a microVM from an OCI image, like Docker Sandboxes, ship the agent inside the image, so there's nothing else to
+install on the host.</p>
+<p>Here's the profile I used, saved as <code>~/.config/nono/profiles/copilot-custom.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;extends&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;meta&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;copilot-custom&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Copilot CLI profile with example.ghe.com /login support&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;network&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;block&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;allow_domain&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="s2">&quot;example.ghe.com&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;copilot-api.example.ghe.com&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;api.github.com&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">&quot;api.githubcopilot.com&quot;</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;credential_providers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;github_copilot_ghe&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;oauth_capture&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;token_endpoints&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;host&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://example.ghe.com&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/login/device/code&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;response_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;access_token&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;opaque&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refresh_token&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;opaque&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;id_token&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;opaque&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="nt">&quot;request_body&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;request_nonce_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;refresh_token&quot;</span><span class="p">]</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">&quot;host&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://example.ghe.com&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/login/oauth/access_token&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;response_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">              </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;access_token&quot;</span><span class="p">,</span>
+<span class="w">              </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;opaque&quot;</span><span class="p">,</span>
+<span class="w">              </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gho_deadbeef{}&quot;</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;refresh_token&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;kind&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;opaque&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">          </span><span class="p">],</span>
+<span class="w">          </span><span class="nt">&quot;request_body&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;auto&quot;</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">&quot;request_nonce_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;refresh_token&quot;</span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">&quot;api_hosts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">&quot;https://api.example.ghe.com&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">&quot;https://copilot-api.example.ghe.com&quot;</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="nt">&quot;inject_header&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;credential_format&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;credential_store&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;file_json&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;~/.github-copilot-ghe/auth.json&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;phantom_fields&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;tokens.access_token&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;tokens.refresh_token&quot;</span><span class="p">]</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">&quot;helpers&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;credential_routes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;github_copilot_ghe_oauth&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;provider&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;github_copilot_ghe&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;env_var&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;base_url_env_var&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;endpoint_policy&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;upgrades&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h1>What it does</h1>
+<ul>
+<li><code>network.allow_domain</code> only allows outgoing traffic to the GHE instance and the Copilot API hosts.</li>
+<li>The <code>oauth_capture</code> provider watches the login endpoints. When the real <code>access_token</code> and <code>refresh_token</code>
+  come back, nono keeps them outside the sandbox.</li>
+<li><code>format</code> is the placeholder the agent gets. Copilot CLI refuses tokens that don't start with <code>gho_</code>,
+  so the placeholder must look like a valid one.</li>
+<li><code>api_hosts</code> are the only hosts where the placeholder gets replaced by the real token.</li>
+</ul>
+<h1>Running it</h1>
+<div class="highlight"><pre><span></span><code>nono<span class="w"> </span>run<span class="w"> </span>--profile<span class="w"> </span>copilot-custom<span class="w"> </span>--allow-cwd<span class="w"> </span>--<span class="w"> </span>copilot
+</code></pre></div>
+
+<p><code>--allow-cwd</code> gives read/write access to the current directory only. Then run <code>/login</code> inside Copilot CLI and
+go through the device code flow as usual. If something gets blocked, nono suggests profile changes when you exit.</p>
+    </div>
+
+    <aside class="author-card" aria-label="About the author">
+        <svg class="author-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>
+        <div>
+            <p class="author-name">Written by Nils Amiet</p>
+            <p class="author-text">Security researcher. I write about the tools and problems I run into along the way.
+                <a href="/pages/about.html">About me</a> &middot; <a href="./feeds/atom.xml">Follow via Atom</a> &middot; <a href="./feeds/rss.xml">RSS</a></p>
+        </div>
+    </aside>
+
+        <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">Related articles</h2>
+            <ul>
+                    <li><a href="./wireguard.html">WireGuard</a> <time datetime="2017-06-30T21:20:00+02:00">Fri 30 June 2017</time></li>
+            </ul>
+        </section>
+    <nav class="post-nav" aria-label="Other articles">
+<span></span>            <a class="post-nav-item right" href="./passkeys-and-security-key-shopping-guide.html">
+                <span class="post-nav-label">Older &rarr;</span>
+                <span class="post-nav-title">Passkeys and Security Key Shopping Guide</span>
+            </a>
+    </nav>
+            <footer class="site-footer">
+                <a href="./feeds/rss.xml">RSS</a>
+                <a href="./feeds/atom.xml">Atom</a>
+                <a href="./pages/about.html">About</a>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleTheme() {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    function toggleMenu(btn) {
+        var open;
+        if (window.matchMedia("(max-width: 899.98px)").matches) {
+            open = document.getElementById("sidebar").classList.toggle("open");
+        } else {
+            var collapsed = document.documentElement.classList.toggle("sidebar-collapsed");
+            localStorage.setItem("sidebar", collapsed ? "collapsed" : "open");
+            open = !collapsed;
+        }
+        btn.setAttribute("aria-expanded", open);
+    }
+</script>
+    <script>
+        (function () {
+            var root = document.getElementById("article-content");
+            var heads = root.querySelectorAll("h1, h2, h3, h4");
+            heads.forEach(function (h, i) {
+                if (!h.id) h.id = "section-" + i;
+            });
+            // Indent relative to the shallowest heading level used in the post
+            var minLevel = 6;
+            heads.forEach(function (h) { minLevel = Math.min(minLevel, +h.tagName[1]); });
+            // Table of contents (inline for small screens, sticky side list for wide ones)
+            if (heads.length >= 3) {
+                var inline = document.getElementById("toc-list");
+                var side = document.getElementById("toc-side-list");
+                heads.forEach(function (h, i) {
+                    if (!h.id) h.id = "section-" + i;
+                    [inline, side].forEach(function (list) {
+                        var li = document.createElement("li");
+                        li.className = "lvl-" + (+h.tagName[1] - minLevel);
+                        var a = document.createElement("a");
+                        a.href = "#" + h.id;
+                        a.textContent = h.textContent;
+                        li.appendChild(a);
+                        list.appendChild(li);
+                    });
+                });
+                document.getElementById("toc").hidden = false;
+                document.getElementById("toc-side").hidden = false;
+
+                var links = side.querySelectorAll("a");
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (!e.isIntersecting) return;
+                        links.forEach(function (l) {
+                            l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id);
+                        });
+                    });
+                }, {rootMargin: "0px 0px -70% 0px"});
+                heads.forEach(function (h) { observer.observe(h); });
+            }
+
+            // Anchor links on headings
+            heads.forEach(function (h) {
+                var a = document.createElement("a");
+                a.className = "heading-anchor";
+                a.href = "#" + h.id;
+                a.setAttribute("aria-label", "Link to this section");
+                a.textContent = "#";
+                h.appendChild(a);
+            });
+
+            // Copy buttons on code blocks
+            root.querySelectorAll("div.highlight").forEach(function (block) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "copy-btn";
+                btn.textContent = "Copy";
+                btn.addEventListener("click", function () {
+                    var code = block.querySelector("pre").innerText;
+                    navigator.clipboard.writeText(code).then(function () {
+                        btn.textContent = "Copied";
+                        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+                    });
+                });
+                block.appendChild(btn);
+            });
+
+            // Reading progress bar
+            var bar = document.getElementById("progress");
+            function update() {
+                var rect = root.getBoundingClientRect();
+                var total = rect.height - window.innerHeight * 0.5;
+                var done = Math.min(Math.max(-rect.top / Math.max(total, 1), 0), 1);
+                bar.style.transform = "scaleX(" + done + ")";
+            }
+            window.addEventListener("scroll", update, {passive: true});
+            window.addEventListener("resize", update);
+            update();
+        })();
+    </script>
+</body>
+</html>

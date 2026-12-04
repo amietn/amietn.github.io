@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preload" href="./theme/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/feeds/atom.xml" type="application/atom+xml" rel="alternate" title="All articles Atom feed"/>
+    <link href="/feeds/rss.xml" type="application/rss+xml" rel="alternate" title="All articles RSS feed"/>
+    <meta name="author" content="tome.one">
+    <meta name="description" content="I attended Spark Summit Europe 2016 in Brussels this year in October, a conference where Apache Spark enthusiasts meet up. I've been using Spark for nearly a year now on multiple projects and was delighted to see so many Spark users at Square Brussels. There were three trainings to choose …">
+    <meta name="keywords" content="conference, spark, big data">
+<meta property="og:site_name" content="tome.one">
+<meta property="og:title" content="Spark Summit Europe 2016">
+<meta property="og:description" content="I attended Spark Summit Europe 2016 in Brussels this year in October, a conference where Apache Spark enthusiasts meet up. I've been using Spark for nearly a year now on multiple projects and was delighted to see so many Spark users at Square Brussels. There were three trainings to choose …">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="./spark-summit-europe-2016.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2016-11-01 20:31:00+01:00">
+<meta property="article:modified_time" content="">
+<meta property="article:author" content="./author/tomeone.html">
+<meta property="article:section" content="dev">
+<meta property="article:tag" content="conference">
+<meta property="article:tag" content="spark">
+<meta property="article:tag" content="big data">
+<meta property="og:image" content="">
+    <title>tome.one &ndash; Spark Summit Europe 2016</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+            if (localStorage.getItem("sidebar") === "collapsed") {
+                document.documentElement.classList.add("sidebar-collapsed");
+            }
+        })();
+    </script>
+    <script src="./theme/js/instantpage.js" type="module"></script>
+    <link rel="stylesheet" href="./theme/css/style.css">
+    <link rel="stylesheet" href="./theme/pygments/github-dark.css">
+        <link rel="icon" href="https://tome.one/theme/img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="/" class="brand"><svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>tome<span class="brand-dot">.</span>one</a>
+            <button type="button" class="icon-btn menu-btn" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="sidebar-nav" onclick="toggleMenu(this)">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-body" id="sidebar-nav">
+            <form action="/search" method="get" autocomplete="off" class="search"
+                  onsubmit="return (this.elements['q'].value.length > 0)">
+                <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3 -4.3"/></svg>
+                <input id="searchbox" name="q" type="text" value=""
+                       placeholder="Search…" aria-label="Search in website">
+            </form>
+
+            <nav class="nav">
+                <a href="/" class="nav-link "><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>Home</a>
+                    <a class="nav-link "
+                       href="./pages/about.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>About</a>
+                    <a class="nav-link "
+                       href="./pages/talks.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/></svg>Talks</a>
+                    <a class="nav-link "
+                       href="./pages/publications.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Publications</a>
+                    <a class="nav-link "
+                       href="./pages/projects.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg>Projects</a>
+                    <a class="nav-link "
+                       href="./pages/conferences.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg>Conferences</a>
+                    <a class="nav-link "
+                       href="./pages/links.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg>Links</a>
+                <div class="nav-heading">Browse</div>
+                <a class="nav-link "
+                   href="./archives.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg>Posts</a>
+                <a class="nav-link "
+                   href="./categories.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>Categories</a>
+                <a class="nav-link "
+                   href="./tags.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg>Tags</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://github.com/amietn"
+                   aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://x.com/tmlxs" aria-label="X">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nilsamiet"
+                   aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0 -4 0"/></svg>
+                </a>
+                <a class="icon-btn" href="./feeds/atom.xml" aria-label="Atom feed">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M4 11a9 9 0 0 1 9 9"/></svg>
+                </a>
+                <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()"
+                        aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-moon"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-sun"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="content" tabindex="-1">
+        <div class="container">
+            <header class="page-header ">
+                <svg class="banner-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+        <div class="article-hero" style="--h: 210">
+        <svg class="article-hero-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+        <div class="article-hero-body">
+    <h1 class="article-title" id="spark-summit-europe-2016">Spark Summit Europe 2016</h1>
+    <div class="meta">
+        <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2016-11-01T20:31:00+01:00">Tue 01 November 2016</time>
+        <span class="sep">&middot;</span>
+        <a href="/pages/about.html">Nils Amiet</a>
+        <span class="sep">&middot;</span>
+        <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>7 min read</span>
+    </div>
+        <div class="tags">
+                <a class="tag" href="./tag/conference.html">conference</a>
+                <a class="tag" href="./tag/spark.html">spark</a>
+                <a class="tag" href="./tag/big-data.html">big data</a>
+        </div>
+        </div>
+    </div>
+            </header>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <details class="toc" id="toc" hidden>
+        <summary>On this page</summary>
+        <ul id="toc-list"></ul>
+    </details>
+    <aside class="toc-side" id="toc-side" hidden aria-label="Table of contents">
+        <div class="toc-side-title">On this page</div>
+        <ul id="toc-side-list"></ul>
+    </aside>
+
+
+    <div class="prose" id="article-content">
+        <p>I attended <a href="https://spark-summit.org/eu-2016/">Spark Summit Europe 2016</a> in Brussels this year in October, a conference where <a href="http://spark.apache.org/">Apache Spark</a> enthusiasts meet up.
+I've been using Spark for nearly a year now on multiple projects and was delighted to see so many Spark users at Square Brussels.</p>
+<p><img alt="Spark Summit Europe 2016 photo" src="./images/spark-summit-europe-2016-header.jpg">
+ </p>
+<p>There were three trainings to choose from on the first day. I went for “Exploring Wikipedia with Spark (Tackling a unified case)”.</p>
+<p>The class was taught in Scala and Databricks notebooks were used. Databricks is a cloud platform that lets data scientists use Spark without having to setup or manage a cluster themselves. Databricks uses AWS as their backend. Clusters can be started and then attached to notebooks where code can be executed on the attached cluster.</p>
+<p>The class started with a recap of the basics, covering multiple APIs, including RDDs, Dataframes and the new Datasets. We used publicly available Wikipedia datasets and leveraged Spark SQL, Spark Streaming, GraphFrames, UDFs and machine learning algorithms. I was impressed to see how easy it was to run code snippets on the Databricks platform and get insights into the data.</p>
+<p>Another great feature is the support for mixing languages in a notebook. For instance a UDF can be defined and registered in Python and can then be used in Scala.
+The other two trainings which I wasn't able to attend were “Apache Spark Essentials (Python)” and “Data Science with Apache Spark”.
+ </p>
+<h2>The talks</h2>
+<p>The following days were conference days. Usually each day started with keynotes and then there were three or four talks to choose from every 30 minutes. I will highlight some of the talks and keynotes I attended.
+ </p>
+<h4><em>Simplifying Big Data Applications with Apache Spark 2.0</em></h4>
+<p>Spark 2.0 was released and brings many improvements over the 1.6 branch, namely:</p>
+<ul>
+<li>Performance improvements with whole-stage code generation and vectorization</li>
+<li>Unified API: Dataframes are now just an alias for Datasets</li>
+<li>The new SparkSession single entry point. This replaces SparkContext, StreamingContext, SQLContext, etc.</li>
+</ul>
+<h4><em>The Next AMPLab: Real-Time, Intelligent, and Secure Computing</em></h4>
+<p>Spark was born at <a href="https://amplab.cs.berkeley.edu/">AMPLab</a>. We were shown what projects AMPLab is currently working on and thus what can be expected in the next 5 years for Spark. They currently have two main projects: Drizzle and Opaque. Drizzle aims at reducing latency in Spark Streaming while Opaque is an attempt at improving security in Spark, for instance by protecting against pattern recognition attacks.
+ </p>
+<h4><em>Spark's Performance: The Past, Present, and Future</em></h4>
+<p>Performance in Spark 2.0 is improved with whole-stage code generation, a new technique which will optimize the code of the whole pipeline and can boost performance by one order of magnitude in some cases. Another technique used to improve performance is vectorization, or in other words, using an in-memory columnar format for faster data access. Databricks published <a href="https://databricks.com/blog/2016/05/23/apache-spark-as-a-compiler-joining-a-billion-rows-per-second-on-a-laptop.html">a blog post</a> discussing this.
+ </p>
+<h4><em>How to Connect Spark to Your Own Datasource</em></h4>
+<p>The author of the <a href="https://github.com/mongodb/mongo-spark">MongoDB Spark connector</a> shared his experience in writing a Spark connector. There is a lack of official documentation on writing these so the best way to start writing your own connector is to look at how others did it, for example the <a href="https://github.com/datastax/spark-cassandra-connector">Spark Cassandra connector</a>.
+ </p>
+<h4><em>Dynamic Resource Allocation, Do More With Your Cluster</em></h4>
+<p>This technique is useful for shared clusters and jobs of varying load. In this talk we were shown some parameters that can be set for optimizing dynamic resource allocation on a Spark cluster.
+ </p>
+<h4><em>Vegas, the Missing MatPlotLib for Spark</em></h4>
+<p>Two engineers from Netflix showed their project called <a href="https://github.com/vegas-viz/Vegas">Vegas</a>. This project will generate HTML code that can be used on web pages. Vegas also supports <a href="https://zeppelin.apache.org/">Apache Zeppelin</a> notebooks, has console support and can render to SVG. Vegas uses <a href="https://vega.github.io/vega-lite/">Vega-Lite</a> underneath. It is currently in beta stage.
+ </p>
+<h4><em>SparkLint: a Tool for Monitoring, Identifying and Tuning Inefficient Spark Jobs Across Your Cluster</em></h4>
+<p>Groupon announced the availability of <a href="https://github.com/groupon/sparklint">SparkLint</a>, a performance debugger for Spark. It can detect over-allocation and has CPU utilization graphs for Spark jobs. SparkLint is available on GitHub.
+ </p>
+<h4><em>Spark and Object Stores —What You Need to Know</em></h4>
+<p>This talk gives a set of optimal parameters to use when working with Object Stores and Spark. When using the Amazon S3 API, make sure to use the new s3a:// protocol in your URLs. This is the only one that is currently supported.
+ </p>
+<h4><em>Mastering Spark Unit Testing</em></h4>
+<p>A few tips and tricks from Blizzard were presented for unit testing Spark jobs. The main ideas were that one should not use a Spark context if it's not necessary. Code can usually be tested outside of a Spark job.</p>
+<p>If it's really necessary to run a Spark job in your test, then use the local master and run it on your local machine. You can then set breakpoints for instance in IntelliJ Idea and debug both driver and executor code. A cool idea that the speaker gave was to share the Spark context across various unit tests so that the initialization is done only once and the tests are running faster.
+ </p>
+<h4><em>Apache Spark 2.0 Performance Improvements Investigated With Flame Graphs</em></h4>
+<p><a href="https://github.com/brendangregg/FlameGraph">Flame Graphs</a> are a great visualization tool that can be used to profile Spark jobs in order to find the most frequent code paths and optimize bottlenecks. This talk is about the use of Flame graphs at CERN in order to analyze the performance of Spark 1.6 and 2.0.
+ </p>
+<h4><em>TensorFrames: Deep Learning with TensorFlow on Apache Spark</em></h4>
+<p>Databricks presented <a href="https://github.com/databricks/tensorframes">TensorFrames</a>, a bridge between Spark and <a href="https://www.tensorflow.org/">TensorFlow</a>. A TensorFlow graph can be defined and used as a mapper function that can be applied to a Dataframe. TensorFrames can bring a huge performance increase when running on GPUs.
+ </p>
+<h4><em>Apache Spark at Scale: A 60 TB+ Production Use Case</em></h4>
+<p>Facebook uses Spark at scale and during this talk they presented a few tips and tricks that they found while working with Spark. They use Flame Graphs for profiling. They highlighted that the thread dump function available in the Spark UI is useful for debugging.</p>
+<p>They gave interesting ideas for configuration:</p>
+<ul>
+<li>Use memory off heap</li>
+<li>Use parallel GC instead of G1GC</li>
+<li>Tune the shuffle service (number of threads, etc.)</li>
+<li>Configure the various buffer sizes</li>
+</ul>
+<p>They published <a href="https://code.facebook.com/posts/1671373793181703/apache-spark-scale-a-60-tb-production-use-case/">a blog post</a> about this.</p>
+<h4><em>Apache Kudu and Spark SQL for Fast Analytics on Fast Data</em></h4>
+<p>An engineer from Cloudera presented <a href="http://kudu.apache.org/">Apache Kudu</a>, a top level Apache project that sits between HDFS and <a href="http://hbase.apache.org/">HBase</a>. The speaker revealed an interesting fact during the Q&amp;A session: Kudu does not store its data on HDFS, but rather on a local file system. Kudu is a data store that has some of the advantages of the Parquet file format: it's a columnar store. Support for Kerberos in Kudu is coming soon.
+ </p>
+<h4><em>SparkOscope: Enabling Apache Spark Optimization Through Cross-Stack Monitoring and Visualization</em></h4>
+<p>SparkOscope is an IBM research project. It collects OS-level metrics while Spark jobs are running. It does not guarantee that the metrics correspond to the resource usage of the Spark job. In the event that other processes are running at the same time as the Spark job that is being observed then the metrics will include usage of multiple processes unrelated to Spark jobs. <a href="https://github.com/ibm-research-ireland/sparkoscope">SparkOscope</a> is available on GitHub.
+ </p>
+<h4><em>Problem Solving Recipes Learned from Supporting Spark</em></h4>
+<ul>
+<li>OutOfMemoryErrors usually happen when allocating too many objects. Tune the spark.memory.fraction setting and do not allocate objects in tight loops. Be careful when allocating objects in mapPartitions() for instance.</li>
+<li>NoSuchMethodError is usually thrown when there is a library version mismatch. Try to upgrade or downgrade Spark, change the library loading order or shade libraries to fix this.</li>
+<li>Use spark.speculation to restart slow-running tasks.</li>
+<li>Use df.explain to debug queries on dataframes.
+ </li>
+</ul>
+<h4><em>Containerized Spark on Kubernetes</em></h4>
+<p>There was this <a href="http://chapeau.freevariable.com/2016/10/spark-on-kubernetes-at-spark-summit-eu.html">excellent talk by William Benton</a> from Red Hat about running Spark on Kubernetes. Don't miss out on this one!
+ </p>
+<h4><em>Spark SQL 2.0 Experiences Using TPC-DS</em></h4>
+<p>Very interesting talk and Q&amp;A session about running a large scale benchmark with Spark SQL on a $5.5 million cluster. About 90% of the 99 queries defined in the <a href="http://www.tpc.org/tpcds/">TPC-DS</a> specification were runnable on Spark SQL.</p>
+<p>See the related <a href="https://developer.ibm.com/hadoop/2015/11/30/99-tpc-ds-queries-integrated-into-spark-sql-perf/">blog post</a>.
+ </p>
+<h2>The talks I missed</h2>
+<p>There are a few more talks that I couldn't attend but that I will watch as soon as the video streams become available:</p>
+<ul>
+<li>No One Puts Spark in the Container</li>
+<li>Hive to Spark—Journey and Lessons Learned</li>
+<li>Adopting Dataframes and Parquet in an Already Existing Warehouse</li>
+<li>A Deep Dive into the Catalyst Optimizer
+ </li>
+</ul>
+<h2>Closing words</h2>
+<p>A few interesting things/trends I heard at Spark Summit:</p>
+<ul>
+<li>Parquet is an efficient, fast, columnar file format</li>
+<li>Many people use Databricks notebooks. You don't have to manage your own cluster.</li>
+<li>There is no better API (RDD, Dataframes, Datasets), it's a question of preference</li>
+<li>Dataframes do not replace RDDs but they have an advantage one should be aware of: the Catalyst optimizer will rewrite your poorly optimized queries when using Spark SQL and dataframes. This is not true when using the low-level RDD API directly.</li>
+</ul>
+<p>Presentation slides and recordings from the event will be available on the <a href="https://spark-summit.org/eu-2016/schedule/">Spark Summit website</a> by November 4.</p>
+<p>Update: cross-posted on <a href="https://research.kudelskisecurity.com">research.kudelskisecurity.com</a></p>
+    </div>
+
+    <aside class="author-card" aria-label="About the author">
+        <svg class="author-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>
+        <div>
+            <p class="author-name">Written by Nils Amiet</p>
+            <p class="author-text">Security researcher. I write about the tools and problems I run into along the way.
+                <a href="/pages/about.html">About me</a> &middot; <a href="./feeds/atom.xml">Follow via Atom</a> &middot; <a href="./feeds/rss.xml">RSS</a></p>
+        </div>
+    </aside>
+
+        <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">Related articles</h2>
+            <ul>
+                    <li><a href="./def-con-26-talk.html">DEF CON 26 talk</a> <time datetime="2018-08-29T16:50:00+02:00">Wed 29 August 2018</time></li>
+            </ul>
+        </section>
+    <nav class="post-nav" aria-label="Other articles">
+            <a class="post-nav-item" href="./bash-magic.html">
+                <span class="post-nav-label">&larr; Newer</span>
+                <span class="post-nav-title">Bash Magic</span>
+            </a>
+<span></span>    </nav>
+            <footer class="site-footer">
+                <a href="./feeds/rss.xml">RSS</a>
+                <a href="./feeds/atom.xml">Atom</a>
+                <a href="./pages/about.html">About</a>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleTheme() {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    function toggleMenu(btn) {
+        var open;
+        if (window.matchMedia("(max-width: 899.98px)").matches) {
+            open = document.getElementById("sidebar").classList.toggle("open");
+        } else {
+            var collapsed = document.documentElement.classList.toggle("sidebar-collapsed");
+            localStorage.setItem("sidebar", collapsed ? "collapsed" : "open");
+            open = !collapsed;
+        }
+        btn.setAttribute("aria-expanded", open);
+    }
+</script>
+    <script>
+        (function () {
+            var root = document.getElementById("article-content");
+            var heads = root.querySelectorAll("h1, h2, h3, h4");
+            heads.forEach(function (h, i) {
+                if (!h.id) h.id = "section-" + i;
+            });
+            // Indent relative to the shallowest heading level used in the post
+            var minLevel = 6;
+            heads.forEach(function (h) { minLevel = Math.min(minLevel, +h.tagName[1]); });
+            // Table of contents (inline for small screens, sticky side list for wide ones)
+            if (heads.length >= 3) {
+                var inline = document.getElementById("toc-list");
+                var side = document.getElementById("toc-side-list");
+                heads.forEach(function (h, i) {
+                    if (!h.id) h.id = "section-" + i;
+                    [inline, side].forEach(function (list) {
+                        var li = document.createElement("li");
+                        li.className = "lvl-" + (+h.tagName[1] - minLevel);
+                        var a = document.createElement("a");
+                        a.href = "#" + h.id;
+                        a.textContent = h.textContent;
+                        li.appendChild(a);
+                        list.appendChild(li);
+                    });
+                });
+                document.getElementById("toc").hidden = false;
+                document.getElementById("toc-side").hidden = false;
+
+                var links = side.querySelectorAll("a");
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (!e.isIntersecting) return;
+                        links.forEach(function (l) {
+                            l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id);
+                        });
+                    });
+                }, {rootMargin: "0px 0px -70% 0px"});
+                heads.forEach(function (h) { observer.observe(h); });
+            }
+
+            // Anchor links on headings
+            heads.forEach(function (h) {
+                var a = document.createElement("a");
+                a.className = "heading-anchor";
+                a.href = "#" + h.id;
+                a.setAttribute("aria-label", "Link to this section");
+                a.textContent = "#";
+                h.appendChild(a);
+            });
+
+            // Copy buttons on code blocks
+            root.querySelectorAll("div.highlight").forEach(function (block) {
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "copy-btn";
+                btn.textContent = "Copy";
+                btn.addEventListener("click", function () {
+                    var code = block.querySelector("pre").innerText;
+                    navigator.clipboard.writeText(code).then(function () {
+                        btn.textContent = "Copied";
+                        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+                    });
+                });
+                block.appendChild(btn);
+            });
+
+            // Reading progress bar
+            var bar = document.getElementById("progress");
+            function update() {
+                var rect = root.getBoundingClientRect();
+                var total = rect.height - window.innerHeight * 0.5;
+                var done = Math.min(Math.max(-rect.top / Math.max(total, 1), 0), 1);
+                bar.style.transform = "scaleX(" + done + ")";
+            }
+            window.addEventListener("scroll", update, {passive: true});
+            window.addEventListener("resize", update);
+            update();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preload" href="../theme/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/feeds/atom.xml" type="application/atom+xml" rel="alternate" title="All articles Atom feed"/>
+    <link href="/feeds/rss.xml" type="application/rss+xml" rel="alternate" title="All articles RSS feed"/>
+        <meta name="description" content="Nils Amiet's blog: security research, tools that turned out useful, and fixes for technical problems I got tired of googling.">
+        <meta property="og:site_name" content="tome.one">
+        <meta property="og:title" content="tome.one">
+        <meta property="og:description" content="Security research, useful tools and technical fixes, by Nils Amiet.">
+        <meta name="twitter:card" content="summary">
+    <title>tome.one &ndash; Talks</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+            if (localStorage.getItem("sidebar") === "collapsed") {
+                document.documentElement.classList.add("sidebar-collapsed");
+            }
+        })();
+    </script>
+    <script src="../theme/js/instantpage.js" type="module"></script>
+    <link rel="stylesheet" href="../theme/css/style.css">
+    <link rel="stylesheet" href="../theme/pygments/github-dark.css">
+        <link rel="icon" href="https://tome.one/theme/img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="/" class="brand"><svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>tome<span class="brand-dot">.</span>one</a>
+            <button type="button" class="icon-btn menu-btn" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="sidebar-nav" onclick="toggleMenu(this)">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-body" id="sidebar-nav">
+            <form action="/search" method="get" autocomplete="off" class="search"
+                  onsubmit="return (this.elements['q'].value.length > 0)">
+                <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3 -4.3"/></svg>
+                <input id="searchbox" name="q" type="text" value=""
+                       placeholder="Search…" aria-label="Search in website">
+            </form>
+
+            <nav class="nav">
+                <a href="/" class="nav-link "><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>Home</a>
+                    <a class="nav-link "
+                       href="../pages/about.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>About</a>
+                    <a class="nav-link active"
+                       href="../pages/talks.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/></svg>Talks</a>
+                    <a class="nav-link "
+                       href="../pages/publications.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Publications</a>
+                    <a class="nav-link "
+                       href="../pages/projects.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg>Projects</a>
+                    <a class="nav-link "
+                       href="../pages/conferences.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg>Conferences</a>
+                    <a class="nav-link "
+                       href="../pages/links.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg>Links</a>
+                <div class="nav-heading">Browse</div>
+                <a class="nav-link "
+                   href="../archives.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg>Posts</a>
+                <a class="nav-link "
+                   href="../categories.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>Categories</a>
+                <a class="nav-link "
+                   href="../tags.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg>Tags</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://github.com/amietn"
+                   aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://x.com/tmlxs" aria-label="X">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nilsamiet"
+                   aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0 -4 0"/></svg>
+                </a>
+                <a class="icon-btn" href="../feeds/atom.xml" aria-label="Atom feed">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M4 11a9 9 0 0 1 9 9"/></svg>
+                </a>
+                <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()"
+                        aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-moon"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-sun"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="content" tabindex="-1">
+        <div class="container">
+            <header class="page-header banner">
+                <svg class="banner-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+    <h1>Talks</h1>
+            </header>
+    <div class="prose timeline">
+        <p>Here are the talks I gave.</p>
+<h1>2026</h1>
+<ul>
+<li>Vibe Check: Securing AI-Powered Development<ul>
+<li>Dec 2026</li>
+<li>The AI Security Summit at Black Hat Europe, London, UK</li>
+<li>With co-speaker <a href="https://perilous.tech">Nathan Hamiel</a></li>
+<li>Slides coming soon</li>
+<li><a href="https://blackhat.com/europe/summit-sessions/schedule/?track[]=ai-security-summit#vibe-check-securing-ai-powered-development-57883">Event website</a></li>
+</ul>
+</li>
+<li>Breaking AI Agents: Real-World Vulnerabilities<ul>
+<li>Oct 2026</li>
+<li>SASIG Emerging Technologies, London, UK</li>
+<li><a href="../slides/amiet-breaking-ai-agents-real-world-vulnerabilities-sasig-2026-slides.pdf">Slides</a></li>
+<li><a href="https://thesasig.com/events/2026-10-13-ai/">Event website</a></li>
+</ul>
+</li>
+<li>Securing Enterprise AI: From Chatbots to Coding Agents<ul>
+<li>Oct 2026</li>
+<li>SASIG online webinar</li>
+<li><a href="../slides/amiet-securing-enterprise-ai-sasig-webinar-2026-slides.pdf">Slides</a></li>
+<li><a href="https://thesasig.com/events/2026-10-01-ai/">Event website</a></li>
+</ul>
+</li>
+<li>AI Challenge Lab-Securing the Vibes: Defending Developer Environments<ul>
+<li>Aug 2026</li>
+<li>The AI Summit at Black Hat</li>
+<li>With co-speaker <a href="https://perilous.tech">Nathan Hamiel</a></li>
+<li><a href="../slides/amiet-hamiel-securing-the-vibes-ai-summit-black-hat-2026-slides.pdf">Slides</a></li>
+<li><a href="https://blackhat.com/us-26/summit-sessions/schedule/index.html?track[]=the-ai-summit#ai-challenge-lab-securing-the-vibes-defending-developer-environments-55924">Event website</a></li>
+</ul>
+</li>
+<li>Breaking and Securing AI Applications<ul>
+<li>Jun 2026</li>
+<li>HSLU Quarterly SecTalk, Lucerne, Switzerland</li>
+<li><a href="../slides/amiet-breaking-and-securing-ai-applications-hslu-2026-slides.pdf">Slides</a></li>
+<li><a href="https://www.hslu.ch/de-ch/informatik/agenda/veranstaltungen/2026/06/17/sectalk/">Event website</a></li>
+</ul>
+</li>
+<li>AI Developer Tools and Agent Vulnerabilities<ul>
+<li>Apr 2026</li>
+<li>Swiss Cyber AI 2026, Lugano, Switzerland</li>
+<li><a href="../slides/amiet-ai-developer-tools-and-agent-vulnerabilities-swiss-cyber-ai-2026-slides.pdf">Slides</a></li>
+<li><a href="https://www.swisscyberai.com/">Event website</a></li>
+</ul>
+</li>
+</ul>
+<h1>2025</h1>
+<ul>
+<li>Anticipating the Agentic Era: Real-World Attacks Showcase<ul>
+<li>Nov 2025</li>
+<li>Anticipating the Agentic Era, EPFL, Switzerland</li>
+<li><a href="../slides/amiet-anticipating-the-agentic-era-real-world-attacks-showcase-epfl-2025-slides.pdf">Slides</a></li>
+<li><a href="https://c4dt.epfl.ch/article/c4dt-conference-anticipating-the-agentic-era-assessing-the-disruptions-by-ai-agents/">Video</a></li>
+<li><a href="https://c4dt.epfl.ch/c4dt-conference-on-ai-agents/">Event website</a></li>
+</ul>
+</li>
+<li>Agentic AI Unveiled: Security<ul>
+<li>Agentic AI Unveiled, EPFL, Switzerland</li>
+</ul>
+</li>
+<li>Hack To The Future: Owning AI-Powered Tools With Old School Vulns<ul>
+<li>Aug 2025</li>
+<li>Black Hat USA 2025, Las Vegas, USA</li>
+<li>With co-speaker <a href="https://perilous.tech">Nathan Hamiel</a></li>
+<li><a href="https://www.youtube.com/watch?v=oaU6a8nuyT8">Video</a></li>
+<li><a href="../slides/amiet-hamiel-hack-to-the-future-black-hat-usa-2025-slides.pdf">Slides</a></li>
+<li><a href="https://www.blackhat.com/us-25/briefings/schedule/index.html#hack-to-the-future-owning-ai-powered-tools-with-old-school-vulns-45871">Event website</a></li>
+</ul>
+</li>
+<li>AI Meets Git: Unmasking Security Flaws in Qodo Merge<ul>
+<li>Mar 2025</li>
+<li>IT-Security-Meetup Kassel, Kassel, Germany, Online</li>
+<li><a href="https://www.meetup.com/de-DE/it-security-kassel/">Event website</a></li>
+</ul>
+</li>
+</ul>
+<h1>2024</h1>
+<ul>
+<li>AI Meets Git: Unmasking Security Flaws in Qodo Merge<ul>
+<li>Dec 2024</li>
+<li>38C3, Hamburg, Germany</li>
+<li><a href="../slides/amiet-ai-meets-git-38c3-slides.pdf">Slides</a></li>
+<li><a href="https://media.ccc.de/v/38c3-ai-meets-git-unmasking-security-flaws-in-qodo-merge">Video 1</a></li>
+<li><a href="https://www.youtube.com/watch?v=uDksY6ji-dk">Video 2</a></li>
+</ul>
+</li>
+</ul>
+<h1>2023</h1>
+<ul>
+<li>Security Keys workshop<ul>
+<li>Nov 2023</li>
+<li>Ph0wn CTF, Sophia Antipolis, France</li>
+<li>with co-speaker Sylvain Pelissier</li>
+<li><a href="../slides/amiet-pelissier-security-keys-workshop-ph0wn-2023-slides.pdf">Slides</a></li>
+</ul>
+</li>
+<li>Polynonce: An ECDSA Attack and Polynomial Dance<ul>
+<li>Aug 2023</li>
+<li>DEF CON 31, Las Vegas, USA</li>
+<li>with co-speaker Marco Macchetti</li>
+<li><a href="https://www.youtube.com/watch?v=lyBiCdEGjoA">Video</a></li>
+<li><a href="../slides/amiet-macchetti-polynonce-defcon31-slides-v2.pdf">Slides</a></li>
+</ul>
+</li>
+</ul>
+<h1>2022</h1>
+<ul>
+<li>The smart home I didn't ask for<ul>
+<li>Nov 2022</li>
+<li>Black Alps 2022, Yverdon-les-Bains, Switzerland</li>
+<li><a href="https://www.youtube.com/watch?v=XmN0K2FNsXw">Video</a></li>
+<li><a href="../slides/amiet-blackalps22-the-smart-home-i-didnt-ask-for-slides.pdf">Slides</a></li>
+</ul>
+</li>
+<li>The smart home I didn't ask for<ul>
+<li>Jul 2022</li>
+<li>MCH 2022, Zeewolde, Netherlands</li>
+<li><a href="https://www.youtube.com/watch?v=CE7jRpUa29k">Video</a></li>
+<li><a href="https://media.ccc.de/v/mch2022-188-the-smart-home-i-didn-t-ask-for">Video2</a></li>
+<li><a href="../slides/amiet-the-smart-home-i-didnt-ask-for-mch2022-slides.pdf">Slides</a></li>
+</ul>
+</li>
+<li>Analyse forensique de la mémoire de GnuPG (in French)<ul>
+<li>Jun 2022</li>
+<li>SSTIC 2022, Rennes, France</li>
+<li>with co-speaker Sylvain Pelissier</li>
+<li><a href="">Video</a></li>
+<li><a href="../slides/amiet-pelissier-gnupg-memory-forensics-sstic2022-slides.pdf">Slides</a></li>
+<li><a href="../papers/amiet-pelissier-gnupg-memory-forensics-sstic2022-paper.pdf">Paper</a></li>
+</ul>
+</li>
+<li>GPG memory forensics<ul>
+<li>Apr 2022</li>
+<li>Nullcon Berlin 2022, Berlin, Germany</li>
+<li>with co-speaker Sylvain Pelissier</li>
+<li><a href="https://www.youtube.com/watch?v=6oH6gfhOlNs">Video</a></li>
+<li><a href="../slides/amiet-pelissier-gpg-memory-forensics-nullcon-berlin-2022-slides.pdf">Slides</a></li>
+</ul>
+</li>
+</ul>
+<h1>2021</h1>
+<ul>
+<li>ORAMFS: Achieving Storage-Agnostic Privacy<ul>
+<li>Jul 2021</li>
+<li>Pass the SALT 2021, virtual</li>
+<li>with co-speaker Tommaso Gagliardoni</li>
+<li><a href="https://passthesalt.ubicast.tv/videos/2021-oramfs-achieving-storage-agnostic-privacy/">Video</a></li>
+<li><a href="../slides/amiet-gagliardoni-pass-the-salt-2021-oramfs.pdf">Slides</a></li>
+</ul>
+</li>
+</ul>
+<h1>2020</h1>
+<ul>
+<li>Replacing passwords with FIDO2<ul>
+<li>Jul 2020</li>
+<li>Pass the SALT 2020, virtual</li>
+<li><a href="https://passthesalt.ubicast.tv/videos/2020-replacing-passwords-with-fido2/">Video</a></li>
+<li><a href="../slides/amiet-pass-the-salt-2020-fido2.pdf">Slides</a></li>
+</ul>
+</li>
+</ul>
+<h1>2019</h1>
+<ul>
+<li>Blockchain vulnerabilities and exploitation in practice<ul>
+<li>Nov 2019</li>
+<li>Black Alps 19, Yverdon-les-Bains, Switzerland</li>
+<li>3-hour workshop on Ethereum smart contracts and core blockchain with FumbleChain</li>
+<li><a href="https://www.youtube.com/watch?v=N81vvq2M-xY">Video</a></li>
+<li><a href="../slides/amiet-blackalps19-blockchain-workshop.pdf">Slides</a></li>
+</ul>
+</li>
+<li>FumbleChain: A Purposefully Vulnerable Blockchain<ul>
+<li>Aug 2019</li>
+<li>Blockchain Village @ DEFCON 27, Las Vegas, USA</li>
+<li><a href="../slides/amiet-fumblechain_blockchain_village_slides.pdf">Slides</a></li>
+</ul>
+</li>
+<li>FumbleChain: A Purposefully Vulnerable Blockchain<ul>
+<li>Aug 2019</li>
+<li><a href="https://www.blackhat.com/us-19/arsenal/schedule/index.html#fumblechain-a-purposefully-vulnerable-blockchain-14975">Black Hat USA 2019 Arsenal</a></li>
+<li><a href="https://github.com/kudelskisecurity/fumblechain">FumbleChain</a> demo at Arsenal booth</li>
+<li><a href="../slides/amiet-fumblechain_black_hat_usa_arsenal_2019_slides.pdf">Slides</a></li>
+</ul>
+</li>
+</ul>
+<h1>2018</h1>
+<ul>
+<li>Reaping and breaking keys at scale: when crypto meets big data<ul>
+<li>Aug 2018</li>
+<li>DEF CON 26, Las Vegas, USA</li>
+<li>with co-speaker Yolan Romailler</li>
+<li><a href="https://www.youtube.com/watch?v=Z7cLRE6t1Q8">Video</a></li>
+<li><a href="../slides/amiet-romailler-reaping-keys-final-slides.pdf">Slides</a></li>
+</ul>
+</li>
+</ul>
+    </div>
+            <footer class="site-footer">
+                <a href="../feeds/rss.xml">RSS</a>
+                <a href="../feeds/atom.xml">Atom</a>
+                <a href="../pages/about.html">About</a>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleTheme() {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    function toggleMenu(btn) {
+        var open;
+        if (window.matchMedia("(max-width: 899.98px)").matches) {
+            open = document.getElementById("sidebar").classList.toggle("open");
+        } else {
+            var collapsed = document.documentElement.classList.toggle("sidebar-collapsed");
+            localStorage.setItem("sidebar", collapsed ? "collapsed" : "open");
+            open = !collapsed;
+        }
+        btn.setAttribute("aria-expanded", open);
+    }
+</script>
+    <script>
+        (function () {
+            var root = document.querySelector(".prose.timeline");
+            if (!root) return;
+            var ICONS = {
+                pin: ["M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0", "M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"],
+                user: ["M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0", "M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"],
+                slides: ["M3 4l18 0", "M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10", "M12 16l0 4", "M9 20l6 0"],
+                play: ["M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0", "M10 9l5 3l-5 3z"],
+                globe: ["M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0", "M3.6 9h16.8", "M3.6 15h16.8", "M11.5 3a17 17 0 0 0 0 18", "M12.5 3a17 17 0 0 1 0 18"],
+                calendar: ["M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z", "M16 3v4", "M8 3v4", "M4 11h16"],
+                link: ["M9 15l6 -6", "M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464", "M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"]
+            };
+            function icon(name) {
+                var ns = "http://www.w3.org/2000/svg";
+                var svg = document.createElementNS(ns, "svg");
+                svg.setAttribute("viewBox", "0 0 24 24");
+                svg.setAttribute("class", "icon talk-icon");
+                svg.setAttribute("aria-hidden", "true");
+                ICONS[name].forEach(function (d) {
+                    var p = document.createElementNS(ns, "path");
+                    p.setAttribute("d", d);
+                    svg.appendChild(p);
+                });
+                return svg;
+            }
+            var DATE_RE = /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}, )?\d{4}$/;
+            root.querySelectorAll(":scope > ul > li").forEach(function (card) {
+                var items = card.querySelectorAll(":scope > ul > li");
+                for (var i = 0; i < items.length; i++) {
+                    var txt = items[i].textContent.trim();
+                    if (!DATE_RE.test(txt)) continue;
+                    var d = document.createElement("span");
+                    d.className = "talk-date";
+                    d.appendChild(icon("calendar"));
+                    d.appendChild(document.createTextNode(txt));
+                    card.insertBefore(d, card.firstChild);
+                    items[i].remove();
+                    break;
+                }
+            });
+
+            root.querySelectorAll(":scope > ul > li > ul > li").forEach(function (li) {
+                var link = li.querySelector(":scope > a");
+                var text = li.textContent.trim();
+                var onlyLink = link && link.textContent.trim() === text
+                    && /^(slides?|video|paper|event website|website|recording|code|github|repo|report|article|blog|write-?up|workshop|abstract|pdf|press)(?![a-z])/i.test(text);
+                if (onlyLink) {
+                    li.classList.add("talk-link");
+                    var t = text.toLowerCase();
+                    var name = /slide/.test(t) ? "slides" : /video|recording|watch/.test(t) ? "play"
+                        : /event|website|conference/.test(t) ? "globe" : "link";
+                    link.insertBefore(icon(name), link.firstChild);
+                } else if (/^with\b/i.test(text)) {
+                    li.classList.add("talk-meta");
+                    li.insertBefore(icon("user"), li.firstChild);
+                } else if (!li.classList.contains("talk-meta")) {
+                    li.classList.add("talk-meta");
+                    li.insertBefore(icon("pin"), li.firstChild);
+                }
+            });
+
+            // Highlight big venues
+            var BIG = [
+                [/black\s*hat/i, "Black Hat"],
+                [/def\s*con/i, "DEF CON"],
+                [/\b\d{2}C3\b|\bCCC\b|chaos communication/i, "CCC"]
+            ];
+            root.querySelectorAll(":scope > ul > li").forEach(function (card) {
+                var details = card.querySelector(":scope > ul");
+                if (!details) return;
+                var text = details.textContent;
+                for (var i = 0; i < BIG.length; i++) {
+                    if (BIG[i][0].test(text)) {
+                        card.classList.add("talk-big");
+                        var badge = document.createElement("span");
+                        badge.className = "venue-badge";
+                        badge.textContent = BIG[i][1];
+                        var dt = card.querySelector(":scope > .talk-date");
+                        card.insertBefore(badge, dt ? dt.nextSibling : card.firstChild);
+                        break;
+                    }
+                }
+            });
+
+            // Year jump bar
+            var years = root.querySelectorAll(":scope > h1");
+            if (years.length > 2) {
+                var nav = document.createElement("nav");
+                nav.className = "year-nav";
+                nav.setAttribute("aria-label", "Jump to year");
+                years.forEach(function (h, i) {
+                    if (!h.id) h.id = "year-" + i;
+                    var a = document.createElement("a");
+                    a.href = "#" + h.id;
+                    a.textContent = h.textContent;
+                    nav.appendChild(a);
+                });
+                root.insertBefore(nav, years[0]);
+            }
+        })();
+    </script>
+</body>
+</html>
