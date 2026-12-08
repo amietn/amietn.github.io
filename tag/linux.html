@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="preload" href="../theme/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="/feeds/atom.xml" type="application/atom+xml" rel="alternate" title="All articles Atom feed"/>
+    <link href="/feeds/rss.xml" type="application/rss+xml" rel="alternate" title="All articles RSS feed"/>
+        <meta name="description" content="Nils Amiet's blog: security research, tools that turned out useful, and fixes for technical problems I got tired of googling.">
+        <meta property="og:site_name" content="tome.one">
+        <meta property="og:title" content="tome.one">
+        <meta property="og:description" content="Security research, useful tools and technical fixes, by Nils Amiet.">
+        <meta name="twitter:card" content="summary">
+    <title>tome.one &ndash; Tag linux</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+            if (localStorage.getItem("sidebar") === "collapsed") {
+                document.documentElement.classList.add("sidebar-collapsed");
+            }
+        })();
+    </script>
+    <script src="../theme/js/instantpage.js" type="module"></script>
+    <link rel="stylesheet" href="../theme/css/style.css">
+    <link rel="stylesheet" href="../theme/pygments/github-dark.css">
+        <link rel="icon" href="https://tome.one/theme/img/favicon.ico" type="image/x-icon">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="/" class="brand"><svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h14v18H5z"/><path d="M9 3v18"/><circle cx="14" cy="10" r="1.8"/><path d="M14 11.8v3.2"/></svg>tome<span class="brand-dot">.</span>one</a>
+            <button type="button" class="icon-btn menu-btn" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="sidebar-nav" onclick="toggleMenu(this)">
+                <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+
+        <div class="sidebar-body" id="sidebar-nav">
+            <form action="/search" method="get" autocomplete="off" class="search"
+                  onsubmit="return (this.elements['q'].value.length > 0)">
+                <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3 -4.3"/></svg>
+                <input id="searchbox" name="q" type="text" value=""
+                       placeholder="Search…" aria-label="Search in website">
+            </form>
+
+            <nav class="nav">
+                <a href="/" class="nav-link active"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg>Home</a>
+                    <a class="nav-link "
+                       href="../pages/about.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>About</a>
+                    <a class="nav-link "
+                       href="../pages/talks.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/></svg>Talks</a>
+                    <a class="nav-link "
+                       href="../pages/publications.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>Publications</a>
+                    <a class="nav-link "
+                       href="../pages/projects.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg>Projects</a>
+                    <a class="nav-link "
+                       href="../pages/conferences.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg>Conferences</a>
+                    <a class="nav-link "
+                       href="../pages/links.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/></svg>Links</a>
+                <div class="nav-heading">Browse</div>
+                <a class="nav-link "
+                   href="../archives.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg>Posts</a>
+                <a class="nav-link "
+                   href="../categories.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/></svg>Categories</a>
+                <a class="nav-link "
+                   href="../tags.html"><svg viewBox="0 0 24 24" class="icon nav-icon" aria-hidden="true" focusable="false"><path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/></svg>Tags</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://github.com/amietn"
+                   aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://x.com/tmlxs" aria-label="X">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+                <a class="icon-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/in/nilsamiet"
+                   aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0 -4 0"/></svg>
+                </a>
+                <a class="icon-btn" href="../feeds/atom.xml" aria-label="Atom feed">
+                    <svg viewBox="0 0 24 24" class="icon"><path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M4 4a16 16 0 0 1 16 16"/><path d="M4 11a9 9 0 0 1 9 9"/></svg>
+                </a>
+                <button type="button" class="icon-btn theme-toggle" onclick="toggleTheme()"
+                        aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-moon"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>
+                    <svg viewBox="0 0 24 24" class="icon theme-icon-sun"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="content" tabindex="-1">
+        <div class="container">
+            <header class="page-header banner">
+                <svg class="banner-art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+    <path d="M0 150h90l30 -40h80l30 40h90"/>
+    <path d="M40 200v-30l30 -30h60"/>
+    <path d="M320 40h-80l-30 30h-60"/>
+    <path d="M200 200v-50"/>
+    <circle cx="90" cy="150" r="5"/>
+    <circle cx="230" cy="150" r="5"/>
+    <circle cx="150" cy="70" r="5"/>
+    <circle cx="130" cy="140" r="5"/>
+    <circle cx="240" cy="40" r="5"/>
+    <rect x="196" y="96" width="14" height="14"/>
+</svg>
+<h1>Tag: linux</h1>            </header>
+
+    <div class="post-list">
+            <article class="post-item" style="--h: 277">
+                <div class="meta meta-top">
+                    <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2017-06-30T21:20:00+02:00">Fri 30 June 2017</time>
+                    <span class="sep">&middot;</span>
+                    <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>1 min read</span>
+                </div>
+                <h2 class="post-item-title"><a href="../wireguard.html">WireGuard</a></h2>
+                <div class="post-item-summary">
+                        <p>I co-wrote a blog post on WireGuard with adr13n earlier this month.</p>
+<p>Read it on <a href="https://research.kudelskisecurity.com/2017/06/07/installing-wireguard-the-modern-vpn/">research.kudelskisecurity.com</a>.</p>
+                </div>
+                <div class="post-item-footer">
+                        <div class="tags">
+                                <a class="tag" href="../tag/linux.html">linux</a>
+                                <a class="tag" href="../tag/wireguard.html">wireguard</a>
+                                <a class="tag" href="../tag/vpn.html">vpn</a>
+                                <a class="tag" href="../tag/security.html">security</a>
+                        </div>
+                    <a class="read-more" href="../wireguard.html">Read more &rarr;</a>
+                </div>
+            </article>
+            <article class="post-item" style="--h: 241">
+                <div class="meta meta-top">
+                    <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2017-05-26T13:40:00+02:00">Fri 26 May 2017</time>
+                    <span class="sep">&middot;</span>
+                    <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>1 min read</span>
+                </div>
+                <h2 class="post-item-title"><a href="../playing-10bit-hevc-videos-on-linux-with-nvidia-and-mpv.html">Playing 10bit HEVC videos on Linux with NVIDIA and mpv</a></h2>
+                <div class="post-item-summary">
+                        <p>For this to work you will need an NVIDIA GPU.</p>
+<p>Get the <code>mpv-build</code> scripts, tune the mpv and ffmpeg options and build:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/sh</span>
+
+mkdir<span class="w"> </span>-p<span class="w"> </span>~/git
+<span class="nb">cd</span><span class="w"> </span>~/git
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/mpv-player/mpv-build.git
+<span class="nb">cd</span><span class="w"> </span>mpv-build
+
+<span class="c1"># write mpv_options file</span>
+cat<span class="w"> </span><span class="s">&lt;&lt; EOF &gt; mpv_options</span>
+<span class="s">--enable-cuda-hwaccel</span>
+<span class="s">EOF</span>
+
+<span class="c1"># write ffmpeg_options file …</span></code></pre></div>
+                </div>
+                <div class="post-item-footer">
+                        <div class="tags">
+                                <a class="tag" href="../tag/linux.html">linux</a>
+                                <a class="tag" href="../tag/hevc.html">hevc</a>
+                                <a class="tag" href="../tag/video.html">video</a>
+                        </div>
+                    <a class="read-more" href="../playing-10bit-hevc-videos-on-linux-with-nvidia-and-mpv.html">Read more &rarr;</a>
+                </div>
+            </article>
+            <article class="post-item" style="--h: 196">
+                <div class="meta meta-top">
+                    <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2017-04-30T21:00:00+02:00">Sun 30 April 2017</time>
+                    <span class="sep">&middot;</span>
+                    <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>1 min read</span>
+                </div>
+                <h2 class="post-item-title"><a href="../setting-up-gpg-agent.html">Setting up gpg-agent</a></h2>
+                <div class="post-item-summary">
+                        <p>On Arch <code>gpg-agent</code> comes with the <code>gnupg</code> package so no other package is needed  if <code>gpg</code> is already installed.</p>
+<p>I use <code>gpg-agent</code> for temporarily caching the PIN for my <a href="https://www.yubico.com/products/yubikey-hardware/">Yubikey</a> so that I don't have to type it everytime as well as for ssh-agent emulation.</p>
+<h4>Setup</h4>
+<p>Add the following lines …</p>
+                </div>
+                <div class="post-item-footer">
+                        <div class="tags">
+                                <a class="tag" href="../tag/linux.html">linux</a>
+                                <a class="tag" href="../tag/gpg.html">gpg</a>
+                        </div>
+                    <a class="read-more" href="../setting-up-gpg-agent.html">Read more &rarr;</a>
+                </div>
+            </article>
+            <article class="post-item" style="--h: 226">
+                <div class="meta meta-top">
+                    <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2017-02-19T10:42:00+01:00">Sun 19 February 2017</time>
+                    <span class="sep">&middot;</span>
+                    <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>3 min read</span>
+                </div>
+                <h2 class="post-item-title"><a href="../systemd-tips-and-tricks.html">Systemd tips and tricks</a></h2>
+                <div class="post-item-summary">
+                        <p>Systemd is great. Here are a few things you can do with it.</p>
+<h4>Editing unit files</h4>
+<p>I usually can't remember where unit files are located but that's not an issue. Systemd will let you edit them just by knowing the unit name.</p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">export</span><span class="w"> </span><span class="nv">SYSTEMD_EDITOR</span><span class="o">=</span>vim
+$<span class="w"> </span>sudo<span class="w"> </span>-E<span class="w"> </span>systemctl<span class="w"> </span>edit<span class="w"> </span>--full …</code></pre></div>
+                </div>
+                <div class="post-item-footer">
+                        <div class="tags">
+                                <a class="tag" href="../tag/linux.html">linux</a>
+                                <a class="tag" href="../tag/systemd.html">systemd</a>
+                        </div>
+                    <a class="read-more" href="../systemd-tips-and-tricks.html">Read more &rarr;</a>
+                </div>
+            </article>
+            <article class="post-item" style="--h: 224">
+                <div class="meta meta-top">
+                    <svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><time datetime="2016-12-02T17:50:00+01:00">Fri 02 December 2016</time>
+                    <span class="sep">&middot;</span>
+                    <span class="meta-item"><svg viewBox="0 0 24 24" class="icon meta-icon" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/></svg>3 min read</span>
+                </div>
+                <h2 class="post-item-title"><a href="../bash-magic.html">Bash Magic</a></h2>
+                <div class="post-item-summary">
+                        <p>Over the years I have learned many tips and tricks when working with Bash. Some are well known while others are not. Here are a few tricks that I find the most useful.</p>
+<h4>Searching history</h4>
+<p>So you know you just typed that command but cannot remember what it was. Fine …</p>
+                </div>
+                <div class="post-item-footer">
+                        <div class="tags">
+                                <a class="tag" href="../tag/linux.html">linux</a>
+                                <a class="tag" href="../tag/bash.html">bash</a>
+                        </div>
+                    <a class="read-more" href="../bash-magic.html">Read more &rarr;</a>
+                </div>
+            </article>
+    </div>
+
+            <footer class="site-footer">
+                <a href="../feeds/rss.xml">RSS</a>
+                <a href="../feeds/atom.xml">Atom</a>
+                <a href="../pages/about.html">About</a>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleTheme() {
+        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    }
+
+    function toggleMenu(btn) {
+        var open;
+        if (window.matchMedia("(max-width: 899.98px)").matches) {
+            open = document.getElementById("sidebar").classList.toggle("open");
+        } else {
+            var collapsed = document.documentElement.classList.toggle("sidebar-collapsed");
+            localStorage.setItem("sidebar", collapsed ? "collapsed" : "open");
+            open = !collapsed;
+        }
+        btn.setAttribute("aria-expanded", open);
+    }
+</script>
+</body>
+</html>
